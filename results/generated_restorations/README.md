@@ -31,6 +31,6 @@ generated_restorations/
 
 ## Paramètres de Génération
 
-- **Architecture :** U-Net conditionnel (`15,8 M` paramètres), entraîné **depuis zéro** (`seed = 42`, EMA `0,999`).
-- **Échantillonnage :** `DDIM` à `50` pas ($\eta = 0{,}5$, $K = 5$ échantillons indépendants par tuile).
+- **Architecture :** U-Net conditionnel $v$-prédiction (`4,70 M` paramètres), entraîné **depuis zéro** (`seed = 42`, EMA `0,996`).
+- **Échantillonnage :** `DDIM` à `40` pas ($\eta = 0{,}5$, $K = 5$ échantillons indépendants par tuile).
 - **Licence :** Les données sources brutes SEN12MS-CR (CC BY 4.0, TUM) ne sont pas redistribuées intégralement ; seuls ces échantillons restaurés d'évaluation et leurs métadonnées sont inclus à des fins de reproductibilité académique.

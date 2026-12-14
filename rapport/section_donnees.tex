@@ -1,0 +1,558 @@
+% =====================================================================
+%  EcoRestore Gen (Fiche 08) -- Section "Données" du rapport final
+%  Auteurs : Saad-Eddine ID HAISSOUN, EL MESKINI Mahdi
+%  Compilation autonome : pdflatex section_donnees.tex
+%  (Pour l'intégrer dans un rapport existant : copier uniquement le
+%   contenu situé entre \begin{document} et \end{document}.)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../results/figures/}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.25}
+
+\definecolor{codebg}{RGB}{246,248,250}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  frame=single, rulecolor=\color{gray!40},
+  breaklines=true, columns=fullflexible,
+  keywordstyle=\color{blue!70!black}\bfseries,
+  commentstyle=\color{green!45!black},
+  stringstyle=\color{red!60!black},
+  showstringspaces=false
+}
+
+\newcommand{\tech}[1]{\textbf{\textcolor{blue!60!black}{#1}}}
+
+\begin{document}
+
+\section{Données : jeu original, nettoyage, prétraitement et jeu généré}
+\label{sec:donnees}
+
+Cette section décrit de manière exhaustive (i) les jeux de données originaux utilisés,
+(ii) le diagnostic de l'archive brute, (iii) chaque étape de nettoyage et de prétraitement
+avec la technique employée et sa justification, (iv) le traitement des risques de fuite
+de données (\emph{data leakage}) et (v) le jeu de données généré par notre modèle.
+L'intégralité du pipeline est implémentée dans \texttt{scripts/prepare\_paired\_dataset.py}
+et ses sorties sont tracées dans \texttt{data/processed\_64/partition\_manifest.json}.
+
+% ---------------------------------------------------------------------
+\subsection{Jeux de données originaux}
+% ---------------------------------------------------------------------
+
+\subsubsection{Jeu principal : SEN12MS-CR (restauration)}
+
+\textbf{SEN12MS-CR} (\emph{Cloud Removal}) est le jeu de référence de la littérature pour
+la suppression de nuages dans l'imagerie Sentinel-2 \cite{ebel2021}. Il a été construit par
+l'Université Technique de Munich (TUM) et l'Agence spatiale allemande (DLR).
+
+\begin{table}[H]
+\centering
+\caption{Caractéristiques du jeu original SEN12MS-CR et du sous-ensemble retenu.}
+\label{tab:sen12mscr}
+\begin{tabularx}{\textwidth}{@{}p{4.3cm}L@{}}
+\toprule
+\textbf{Propriété} & \textbf{Valeur} \\
+\midrule
+Référence & P.~Ebel, A.~Meraner, M.~Schmitt, X.~X.~Zhu, \emph{IEEE TGRS}, vol.~59, no.~7, 2021 \\
+Lien officiel & \url{https://mediatum.ub.tum.de/1554803} \\
+Copie de travail (Kaggle) & \url{https://www.kaggle.com/datasets/ziadzarhoun/ecorecon-winter-cloudy-clear} (archive de \(10{,}4\)~Go) \\
+Licence & CC~BY~4.0 \\
+Contenu complet & 169 régions d'intérêt (ROI) disjointes réparties sur tous les continents, 4 saisons, \(\approx 122\,000\) triplets de patchs \(256\times256\) px \\
+Modalités & Sentinel-1 (SAR) + Sentinel-2 L1C \emph{clair} + Sentinel-2 L1C \emph{nuageux} (13 bandes) \\
+Sous-ensemble retenu & Saison \texttt{ROIs2017\_winter}, \textbf{27 ROIs} \\
+Bandes retenues & \textbf{B4} (rouge, 665~nm), \textbf{B3} (vert, 560~nm), \textbf{B2} (bleu, 490~nm) \\
+Résolution spatiale & \textbf{10~m/pixel} (native, conservée) \\
+Valeurs brutes & Nombres numériques (DN) de réflectance TOA, \(\text{DN}\in[0,10\,000]\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Justification du choix.}
+\begin{itemize}[leftmargin=*]
+  \item C'est le seul grand jeu public fournissant, pour chaque lieu, une image
+        \emph{nuageuse} et une image \emph{claire} co-registrées : indispensable pour un
+        apprentissage supervisé conditionnel et pour mesurer une vérité terrain.
+  \item Le découpage par ROI disjointes permet une séparation géographique stricte
+        Train/Val/Test (voir §\ref{sec:leakage}).
+  \item Nous n'utilisons que le RGB (B4, B3, B2) : c'est l'exigence de la Fiche~08, cela
+        rend le modèle compatible avec le classifieur EuroSAT RGB, et cela tient dans la
+        mémoire d'un GPU de 6~Go. La saison hiver est la plus difficile (soleil rasant,
+        neige) et la plus nuageuse.
+\end{itemize}
+
+\subsubsection{Jeu auxiliaire : EuroSAT RGB (évaluation sémantique aval)}
+
+\begin{table}[H]
+\centering
+\caption{Caractéristiques du jeu EuroSAT RGB.}
+\label{tab:eurosat}
+\begin{tabularx}{\textwidth}{@{}p{4.3cm}L@{}}
+\toprule
+\textbf{Propriété} & \textbf{Valeur} \\
+\midrule
+Référence & P.~Helber \emph{et al.}, \emph{IEEE JSTARS}, vol.~12, no.~7, 2019 \cite{helber2019} \\
+Lien officiel & \url{https://github.com/phelber/EuroSAT} \\
+Licence & MIT \\
+Contenu & 27\,000 tuiles Sentinel-2 RGB, \(64\times64\) px à 10~m/px \\
+Classes (10) & AnnualCrop, Forest, HerbaceousVegetation, Highway, Industrial, Pasture, PermanentCrop, Residential, River, SeaLake \\
+Rôle & Entraîner un classifieur ResNet-18 \emph{gelé} (3 graines : 42, 123, 456) servant uniquement de juge : précision \(98{,}60\,\% \pm 0{,}06\,\%\) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Justification.} PSNR et SSIM mesurent la fidélité des pixels mais pas le sens.
+EuroSAT permet de vérifier si l'image restaurée est reconnue comme la \emph{même classe
+d'occupation du sol} que l'image claire de référence. Sa taille native (\(64\times64\) à
+10~m/px) est identique à nos tuiles, ce qui évite tout redimensionnement.
+
+% ---------------------------------------------------------------------
+\subsection{Diagnostic de l'archive brute}
+\label{sec:diagnostic}
+% ---------------------------------------------------------------------
+
+L'archive de travail (étape intermédiaire de découpage initial) contenait
+\textbf{123\,445 fichiers} \texttt{.npz} de \(128\times128\) px (sous-découpage des patchs
+\(256\times256\) originaux), répartis en dossiers \texttt{train/val/test} par ROI.
+Avant tout entraînement, nous avons audité cette archive et relevé six défauts bloquants :
+
+\begin{table}[H]
+\centering
+\caption{Défauts identifiés dans l'archive brute et conséquence sur l'apprentissage.}
+\label{tab:defauts}
+\begin{tabularx}{\textwidth}{@{}p{0.4cm}p{4.6cm}L@{}}
+\toprule
+\textbf{\#} & \textbf{Défaut constaté} & \textbf{Conséquence si non corrigé} \\
+\midrule
+D1 & Images \emph{claires} et \emph{nuageuses} mélangées \textbf{sans appariement} & Impossible d'apprendre la transformation nuageux \(\rightarrow\) clair ni de calculer une vérité terrain \\
+D2 & Radiométrie \(\text{DN}/10\,000\) : sol clair compris dans \([0{,}04;\,0{,}19]\) & Images quasi noires, faible dynamique, gradients écrasés \\
+D3 & Masque naïf \(\text{luminosité}>0{,}2\) & Confond nuages, sols nus brillants et neige \\
+D4 & \(\approx 83\,\%\) des tuiles avec \(<30\,\%\) de nuages (majorité à \(0\,\%\)) & Modèle biaisé vers le cas facile, évaluation non représentative \\
+D5 & Références « claires » contenant encore des nuages résiduels ou des tuiles mortes & Le modèle apprendrait à reproduire des nuages \\
+D6 & Taille \(128\times128\) incompatible avec EuroSAT (\(64\times64\)) & Obligerait à un redimensionnement destructif \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Pipeline de nettoyage et de prétraitement}
+\label{sec:pipeline}
+% ---------------------------------------------------------------------
+
+La Figure~\ref{fig:prep} illustre l'état des données avant et après le pipeline.
+Chaque étape est décrite ci-dessous avec la \tech{technique} utilisée et sa justification.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_data_prep_pipeline.png}
+\caption{Pipeline de préparation (avant/après) : tuile brute sombre \(\rightarrow\)
+écrêtage radiométrique \([0,3200]\)~DN \(\rightarrow\) détection spectrale des nuages
+(\(\tau=0{,}20\)) \(\rightarrow\) masque binaire \(M\) \(\rightarrow\) référence claire
+appariée, au format natif \(64\times64\) (aucun redimensionnement).}
+\label{fig:prep}
+\end{figure}
+
+\subsubsection*{Étape 1 -- Appariement exact clair/nuageux (corrige D1)}
+\begin{itemize}[leftmargin=*]
+  \item \tech{Technique : jointure par clé composite.} Chaque tuile est indexée par la clé
+        \((\text{ROI},\ \text{patch\_id},\ x,\ y)\). Une tuile claire (\texttt{s2}) et une
+        tuile nuageuse (\texttt{s2\_cloudy}) ne forment une paire que si leurs clés sont
+        identiques (intersection d'ensembles).
+  \item \textbf{Résultat :} 33\,339 paires (train), 8\,031 (val), 11\,669 (test).
+  \item \textbf{Justification :} un modèle conditionnel \(p(x_{\text{clair}}\mid y_{\text{nuageux}})\)
+        exige des couples exactement co-localisés ; toute erreur d'appariement introduirait
+        un bruit d'étiquette massif.
+\end{itemize}
+
+\subsubsection*{Étape 2 -- Recadrage natif \(64\times64\) sans redimensionnement (corrige D6)}
+\begin{itemize}[leftmargin=*]
+  \item \tech{Technique : découpage en quadrants (\emph{cropping}).} Chaque tuile
+        \(128\times128\) est divisée en 4 quadrants \(64\times64\) aux positions
+        \((0,0), (0,64), (64,0), (64,64)\) ; \textbf{2 quadrants sur 4} sont tirés au hasard
+        (générateur à graine fixe) par tuile.
+  \item \textbf{Justification :}
+  \begin{itemize}
+    \item \emph{Aucune interpolation} : la résolution native de 10~m/px est préservée
+          (empreinte de \(640\times640\)~m), contrairement à un redimensionnement qui
+          pixelise et efface les petites parcelles ;
+    \item correspondance exacte avec EuroSAT (\(64\times64\) à 10~m/px) ;
+    \item tirer 2 quadrants sur 4 augmente la diversité géographique à budget constant ;
+    \item une résolution \(64\times64\) rend l'entraînement d'un DDPM réalisable sur
+          un GPU portable de 6~Go.
+  \end{itemize}
+\end{itemize}
+
+\subsubsection*{Étape 3 -- Nettoyage des références claires (corrige D5)}
+\begin{itemize}[leftmargin=*]
+  \item \tech{Technique : filtrage par règles de qualité.} Le détecteur de nuages
+        (étape~5) est appliqué à chaque référence \emph{claire}. La paire est rejetée si :
+        \[
+          \underbrace{\overline{M}_{\text{clair}} > 0{,}02}_{\text{plus de 2\,\% de nuages résiduels}}
+          \quad\text{ou}\quad
+          \underbrace{\max(I_{\text{clair}}) < 0{,}05}_{\text{tuile morte / no-data}}
+        \]
+  \item \textbf{Justification :} la référence claire est la cible d'apprentissage ; si elle
+        contient des nuages, le modèle apprend à en générer. Le seuil de 2\,\% tolère le
+        bruit du détecteur tout en garantissant des cibles propres.
+\end{itemize}
+
+\subsubsection*{Étape 4 -- Normalisation radiométrique (corrige D2)}
+\begin{itemize}[leftmargin=*]
+  \item \tech{Technique : écrêtage (\emph{clipping}) puis mise à l'échelle min-max fixe.}
+        \[
+          x_{[0,1]} = \frac{\min\!\big(\max(\text{DN},0),\,3200\big)}{3200},
+          \qquad
+          x_{\text{DDPM}} = 2\,x_{[0,1]} - 1 \in [-1,1].
+        \]
+  \item \textbf{Justification :}
+  \begin{itemize}
+    \item plus de \(99{,}3\,\%\) des pixels terrestres clairs ont une réflectance
+          \(R<0{,}30\) : écrêter à \(R=0{,}32\) étire la dynamique utile au lieu de la
+          gaspiller sur les valeurs saturées des nuages ;
+    \item c'est la convention \emph{True Color} de l'ESA et l'échelle d'EuroSAT, donc les
+          images restaurées sont directement compatibles avec le classifieur aval ;
+    \item l'intervalle \([-1,1]\) est l'espace standard d'un DDPM (bruit gaussien centré) ;
+    \item les bornes sont des \emph{constantes physiques fixes}, non estimées sur les
+          données : aucune statistique de test ne fuit dans la normalisation.
+  \end{itemize}
+\end{itemize}
+
+\subsubsection*{Étape 5 -- Détection calibrée des nuages (corrige D3)}
+SEN12MS-CR ne fournit pas de masques de nuages. Nous avons conçu un
+\tech{détecteur spectral achromatique} documenté, appliqué sur la réflectance brute :
+\begin{align}
+  L(p) &= G_{\sigma=1.5}\!\left(0{,}6\cdot\frac{R_{B4}+R_{B3}+R_{B2}}{3} + 0{,}4\cdot R_{B2}\right)
+  && \text{(luminance pondérée bleu)}\\
+  S(p) &= G_{\sigma=1.5}\!\left(\frac{\max_c R_c-\min_c R_c}{\max_c R_c+10^{-6}}\right)
+  && \text{(saturation chromatique)}\\
+  M &= \mathrm{Dilatation}_{3\times3}\Big(\mathrm{Ouverture}_{3\times3}\big(\mathbb{1}[L>\tau \,\wedge\, S<0{,}45]\big)\Big)
+  && \text{(morphologie)}
+\end{align}
+où \(G_\sigma\) est un lissage gaussien.
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Justification de chaque composante :}
+  \begin{itemize}
+    \item \emph{Poids sur B2 (bleu)} : les nuages diffusent fortement le bleu (diffusion
+          de Mie), alors que les sols nus brillants réfléchissent surtout le rouge ;
+    \item \emph{Saturation \(<0{,}45\)} : un nuage est blanc/gris (achromatique), un sol
+          sableux est coloré : ce filtre rejette les faux positifs de sols brillants ;
+    \item \emph{Lissage gaussien} : réduit le bruit de capteur pixel à pixel ;
+    \item \emph{Ouverture} : supprime les petits faux positifs isolés ;
+          \emph{Dilatation} : englobe les bords diffus et semi-transparents des nuages.
+  \end{itemize}
+  \item \tech{Calibration sans fuite :} le seuil \(\tau\) a été choisi \textbf{uniquement
+        sur la partition de validation} (jamais sur le test) en maximisant l'IoU avec la
+        différence temporelle \(\mathbb{1}[I_{\text{nuageux}}-I_{\text{clair}}>0{,}08]\).
+  \item \textbf{Résultat :} \(\tau=0{,}20\), \(\text{IoU}=0{,}599\), taux de faux positifs
+        sur scènes claires de \(0{,}69\,\%\). Vérification visuelle :
+        Figure~\ref{fig:mask}.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig1_cloud_mask_verification.png}
+\caption{Vérification visuelle du masque de nuages sur les trois strates de couverture.}
+\label{fig:mask}
+\end{figure}
+
+\subsubsection*{Étape 6 -- Stratification par couverture nuageuse (corrige D4)}
+\begin{itemize}[leftmargin=*]
+  \item \tech{Technique : échantillonnage stratifié.} La couverture \(c=\overline{M}\) de
+        chaque paire définit trois strates :
+        \textbf{faible} \(5\,\%\le c<30\,\%\), \textbf{moyenne} \(30\,\%\le c\le 60\,\%\),
+        \textbf{forte} \(60\,\%<c\le 96\,\%\). Le même nombre d'exemples est tiré par strate.
+  \item \textbf{Exclusions :} \(c<5\,\%\) (quasi aucun nuage, tâche triviale) et
+        \(c>96\,\%\) (aucun contexte visible, la reconstruction serait une pure invention).
+  \item \textbf{Justification :} corrige le déséquilibre de 83\,\% de cas faciles, force le
+        modèle à apprendre les cas difficiles et permet une évaluation comparable
+        strate par strate (exigence de la Fiche~08).
+\end{itemize}
+
+\subsubsection*{Étape 7 -- Construction de deux protocoles complémentaires}
+\begin{enumerate}[leftmargin=*]
+  \item \tech{Protocole Réaliste} : vraies paires multi-temporelles
+        \((\texttt{s2\_cloudy},\ \texttt{s2})\). Représente l'usage opérationnel, mais
+        les deux dates diffèrent (neige, éclairage, végétation), ce qui ajoute une erreur
+        irréductible même hors nuages.
+  \item \tech{Protocole Contrôlé (superposition physique de nuages réels)} : on extrait
+        d'une paire réelle une \emph{couche nuageuse} --- opacité \(\alpha\) et voile
+        spectral \(v\) --- puis on la superpose à une \emph{autre} tuile claire vérifiée :
+        \[
+          \alpha=\mathrm{clip}\!\left(\frac{\max_c\,(I_{\text{nuag.}}-I_{\text{clair}})}{1-\overline{I_{\text{clair}}}},0,1\right)\!\cdot G(M),
+          \qquad
+          I_{\text{synth}}=\mathrm{clip}\big((1-\alpha)\,I_{\text{clair}}+v,\ 0,\ 1\big).
+        \]
+        La couche est tournée aléatoirement de \(k\times 90^\circ\) pour la diversité, et le
+        masque \(M\) donné au modèle est \emph{recalculé} par le détecteur sur l'image
+        composite (aucun masque oracle).
+\end{enumerate}
+\textbf{Justification :} le protocole Contrôlé fournit une \emph{vérité terrain exacte}
+(l'image claire sous le nuage est connue pixel par pixel) et isole donc l'erreur de
+suppression de nuages ; le protocole Réaliste mesure la robustesse en conditions réelles.
+Les nuages utilisés sont de vrais nuages Sentinel-2, et non des formes synthétiques.
+
+\subsubsection*{Étape 8 -- Augmentation de données (entraînement uniquement)}
+\begin{itemize}[leftmargin=*]
+  \item \tech{Technique : augmentations du groupe diédral \(D_4\)} (retournements
+        horizontal/vertical et rotations de \(90^\circ\)), appliquées à la volée et de façon
+        identique à l'image nuageuse, à la cible claire et au masque.
+  \item \textbf{Justification :} une vue satellite au nadir n'a pas d'orientation
+        privilégiée : ces 8 transformations sont physiquement valides, n'introduisent
+        aucune interpolation (contrairement aux rotations arbitraires) et multiplient
+        la diversité effective par 8. Elles ne sont \emph{jamais} appliquées en
+        validation ni en test.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Récapitulatif des techniques de prétraitement et de leur justification.}
+\label{tab:recap}
+\begin{tabularx}{\textwidth}{@{}p{3.1cm}p{4.4cm}L@{}}
+\toprule
+\textbf{Étape} & \textbf{Technique} & \textbf{Justification principale} \\
+\midrule
+Appariement & Jointure par clé (ROI, patch, \(x\), \(y\)) & Couples supervisés exacts \\
+Recadrage & Quadrants natifs \(64\times64\) & 0 redimensionnement, 10~m/px, = EuroSAT \\
+Nettoyage & Filtre nuages résiduels \(>2\,\%\) / tuiles mortes & Cibles d'apprentissage propres \\
+Normalisation & Écrêtage \([0,3200]\)~DN \(\rightarrow[0,1]\rightarrow[-1,1]\) & Dynamique utile, standard ESA/EuroSAT, espace DDPM \\
+Masque & Luminance bleue + saturation + morphologie & Distingue nuage / sol brillant, \(\tau\) calibré sur val \\
+Stratification & 3 strates équilibrées & Corrige le biais vers les cas faciles \\
+Protocoles & Contrôlé (\(\alpha\), \(v\) réels) + Réaliste & Vérité exacte + robustesse réelle \\
+Augmentation & Groupe diédral \(D_4\) & Invariance d'orientation, sans interpolation \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Fuites de données (\emph{data leakage}) : risques et traitements}
+\label{sec:leakage}
+% ---------------------------------------------------------------------
+
+En télédétection, la fuite la plus fréquente est \emph{spatiale} : deux tuiles voisines
+d'une même scène sont quasi identiques ; si l'une est en entraînement et l'autre en test,
+le score de test est artificiellement gonflé. Le Tableau~\ref{tab:leakage} recense
+tous les risques identifiés et leur traitement.
+
+\begin{table}[H]
+\centering
+\caption{Risques de fuite de données et mesures appliquées.}
+\label{tab:leakage}
+\begin{tabularx}{\textwidth}{@{}p{3.6cm}L L@{}}
+\toprule
+\textbf{Risque} & \textbf{Description} & \textbf{Traitement appliqué} \\
+\midrule
+Fuite géographique & Tuiles d'une même région en train et en test & \tech{Partition par ROI entière} \emph{avant} tout découpage : 18 ROIs train / 4 val / 5 test, intersections vides \\
+Quadrants voisins & Les 4 quadrants d'une tuile \(128\times128\) se ressemblent & Tous les quadrants d'une tuile héritent de la partition de sa ROI : ils restent dans la même partition \\
+Couches nuageuses (Contrôlé) & Réutiliser en test un nuage vu à l'entraînement & La banque de nuages est construite \emph{séparément dans chaque partition} : les nuages du test proviennent uniquement des ROIs de test \\
+Hyperparamètre du masque & Choisir \(\tau\) en regardant le test & \(\tau\) calibré \textbf{uniquement sur la validation} \\
+Sélection du modèle & Choisir le meilleur checkpoint sur le test & Checkpoint \texttt{best} choisi sur la perte de \emph{validation} déterministe ; le test n'est utilisé qu'une seule fois, à la fin \\
+Statistiques de normalisation & Moyenne/écart-type calculés sur tout le jeu & Bornes physiques fixes \([0,3200]\)~DN, aucune statistique estimée sur les données \\
+Augmentation & Augmenter le test & \(D_4\) appliqué à l'entraînement uniquement \\
+Juge aval & Classifieur entraîné sur des images de test & ResNet-18 entraîné sur EuroSAT, jeu totalement distinct de SEN12MS-CR, puis gelé \\
+Mémorisation & Le modèle recopie des tuiles d'entraînement & Audit des plus proches voisins dans l'espace ResNet-18 (512-D) : \textbf{0,00\,\%} de quasi-doublons \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Partition géographique figée (\texttt{partition\_manifest.json}).}
+\label{tab:roi}
+\begin{tabularx}{\textwidth}{@{}p{2.2cm}p{1.6cm}L@{}}
+\toprule
+\textbf{Partition} & \textbf{\# ROIs} & \textbf{Identifiants} \\
+\midrule
+Train & 18 & ROI\_8, 21, 22, 25, 49, 55, 59, 61, 63, 75, 81, 84, 94, 104, 107, 108, 116, 130 \\
+Validation & 4 & ROI\_68, 102, 112, 135 \\
+Test & 5 & ROI\_42, 47, 62, 64, 146 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Vérification programmatique.} Un script de contrôle relit les métadonnées des
+six fichiers produits et confirme :
+\[
+  \text{ROI}_{\text{train}}\cap\text{ROI}_{\text{val}}
+  =\text{ROI}_{\text{train}}\cap\text{ROI}_{\text{test}}
+  =\text{ROI}_{\text{val}}\cap\text{ROI}_{\text{test}}=\varnothing,
+\]
+0 tuile commune (clé ROI, patch, \(x\), \(y\)) entre partitions, et pour chaque partition,
+100\,\% des ROIs sources des couches nuageuses appartiennent à cette même partition.
+La Figure~\ref{fig:roi} montre la répartition des ROIs et des couvertures.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig2_roi_and_coverage_distribution.png}
+\caption{Répartition des tuiles par ROI et distribution de la couverture nuageuse par partition.}
+\label{fig:roi}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Jeu de données nettoyé final (entrée du modèle)}
+% ---------------------------------------------------------------------
+
+\begin{table}[H]
+\centering
+\caption{Taille des partitions finales et effectifs par strate de couverture.}
+\label{tab:splits}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Partition} & \textbf{Protocole} & \textbf{Total} & \(\boldsymbol{<30\,\%}\) & \textbf{30--60\,\%} & \(\boldsymbol{>60\,\%}\) \\
+\midrule
+\multirow{2}{*}{Train (17 ROIs actives)} & Réaliste & 5\,400 & 1\,800 & 1\,800 & 1\,800 \\
+ & Contrôlé & 5\,400 & 2\,072 & 1\,569 & 1\,759 \\
+\midrule
+\multirow{2}{*}{Validation (4 ROIs)} & Réaliste & 450 & 150 & 150 & 150 \\
+ & Contrôlé & 450 & 171 & 134 & 145 \\
+\midrule
+\multirow{2}{*}{Test (5 ROIs)} & Réaliste & 600 & 200 & 200 & 200 \\
+ & Contrôlé & 600 & 205 & 184 & 211 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent\textit{Remarques.} (1) En protocole Contrôlé, chaque strate cible contient le même
+nombre de tuiles ; les effectifs affichés correspondent à la couverture \emph{re-mesurée} par
+le détecteur sur l'image composite, d'où de légers écarts. (2) Une ROI d'entraînement sur 18
+n'a fourni aucune paire valide après le nettoyage strict (17 ROIs actives).
+(3) L'évaluation finale utilise \(N=300\) tuiles par protocole (100 par strate).
+
+\paragraph{Format des fichiers.} Chaque partition est stockée dans
+\texttt{data/processed\_64/\{split\}\_\{protocole\}.npz} :
+\begin{itemize}[leftmargin=*]
+  \item \texttt{clear} : \((N,64,64,3)\), \texttt{float32} \(\in[0,1]\) --- cible claire ;
+  \item \texttt{cloudy} : \((N,64,64,3)\), \texttt{float32} \(\in[0,1]\) --- entrée nuageuse ;
+  \item \texttt{mask} : \((N,64,64)\), \texttt{uint8} \(\in\{0,1\}\) --- masque \(M\).
+\end{itemize}
+Un fichier \texttt{\{split\}\_\{protocole\}\_meta.json} associé trace, pour chaque tuile,
+sa ROI, son \texttt{patch\_id}, ses coordonnées \((x,y)\), sa couverture, sa strate et (en
+protocole Contrôlé) la ROI d'origine de la couche nuageuse : chaque échantillon est
+ainsi entièrement traçable jusqu'à l'image Sentinel-2 d'origine.
+
+% ---------------------------------------------------------------------
+\subsection{Jeu de données généré}
+\label{sec:generated}
+% ---------------------------------------------------------------------
+
+\subsubsection{Description}
+Le jeu généré contient les images restaurées par \textbf{EcoRestore Gen -- Variante~C}
+(DDPM conditionnel \(v\)-prédiction de 4,70~M paramètres, entraîné depuis zéro, avec masque
+\(M\) et perte de préservation \(\mathcal{L}_{\text{pres}}\)) sur les \textbf{5 ROIs de test
+jamais vues} à l'entraînement. Il est publié dans le dépôt GitHub
+(\url{https://github.com/saadid10/EcoRestore-Gen}, dossier
+\texttt{results/generated\_restorations/}).
+
+\begin{table}[H]
+\centering
+\caption{Caractéristiques du jeu généré.}
+\label{tab:generated}
+\begin{tabularx}{\textwidth}{@{}p{4.3cm}L@{}}
+\toprule
+\textbf{Propriété} & \textbf{Valeur} \\
+\midrule
+Générateur & EcoRestore Gen, Variante C (checkpoint \texttt{variant\_C\_best.pth}, poids EMA) \\
+Source des entrées & Partitions de test (ROI\_42, 47, 62, 64, 146) \\
+Volume & \textbf{150 restaurations} : 2 protocoles \(\times\) 3 strates \(\times\) 25 tuiles \\
+Fichiers & 303 fichiers : 150 PNG + 150 archives \texttt{.npz} + 2 \texttt{metadata.json} + 1 \texttt{README.md} \\
+Résolution & \(64\times64\) px, RGB, 10~m/px \\
+Échantillonneur & DDIM, \(S=40\) pas, \(\eta=0{,}5\) \\
+Échantillons par tuile & \(K=5\) tirages stochastiques indépendants \\
+Image restaurée & Moyenne a posteriori des \(K\) tirages : \(\bar{x}_0=\frac{1}{K}\sum_k \hat{x}_0^{(k)}\) \\
+Carte d'incertitude & Variance pixel à pixel : \(U(p)=\frac{1}{K}\sum_k\big(\hat{x}_0^{(k)}(p)-\bar{x}_0(p)\big)^2\) \\
+Temps de génération & \(\approx 43\)~ms par tirage sur RTX~4050 (6~Go) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Organisation}
+\begin{lstlisting}[language={}]
+results/generated_restorations/
+|-- README.md
+|-- controlled/              # Protocole Controle (verite terrain exacte)
+|   |-- metadata.json        # 75 entrees : id, ROI, strate, couverture, chemins
+|   |-- lt30/                # couverture < 30 %   : 25 x (PNG + NPZ)
+|   |-- 30_60/               # couverture 30-60 %  : 25 x (PNG + NPZ)
+|   `-- gt60/                # couverture > 60 %   : 25 x (PNG + NPZ)
+`-- realistic/               # Protocole Realiste (vraies paires multi-temporelles)
+    |-- metadata.json
+    |-- lt30/  |-- 30_60/  `-- gt60/
+\end{lstlisting}
+
+\subsubsection{Contenu de chaque archive \texttt{*\_bundle.npz}}
+\begin{table}[H]
+\centering
+\caption{Tableaux contenus dans chaque archive générée.}
+\label{tab:bundle}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Clé} & \textbf{Forme} & \textbf{Type} & \textbf{Contenu} \\
+\midrule
+\texttt{restored} & \((3,64,64)\) & \texttt{float32} \([0,1]\) & Image restaurée (moyenne des \(K=5\) tirages) \\
+\texttt{uncertainty\_var} & \((3,64,64)\) & \texttt{float32} & Carte d'incertitude épistémique \\
+\texttt{cloudy} & \((3,64,64)\) & \texttt{float32} \([0,1]\) & Entrée nuageuse \\
+\texttt{clear\_ref} & \((3,64,64)\) & \texttt{float32} \([0,1]\) & Référence claire (évaluation uniquement) \\
+\texttt{mask} & \((1,64,64)\) & \texttt{uint8} \(\{0,1\}\) & Masque de nuages \(M\) (\(\tau=0{,}20\)) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Chaque entrée de \texttt{metadata.json} contient : identifiant, protocole, strate,
+couverture nuageuse mesurée, ROI d'origine et chemins relatifs du PNG et de l'archive,
+ainsi que les hyperparamètres d'échantillonnage (DDIM, 40 pas, \(\eta=0{,}5\), \(K=5\)).
+
+\subsubsection{Réutilisation}
+\begin{lstlisting}[language=Python]
+import json, numpy as np
+meta = json.load(open("results/generated_restorations/controlled/metadata.json"))
+item = meta["items"][0]
+d = np.load("results/generated_restorations/" + item["bundle_npz"])
+restored, unc, mask = d["restored"], d["uncertainty_var"], d["mask"]
+print(item["roi"], item["coverage_bin"], restored.shape)   # ex. ROI_64 lt30 (3, 64, 64)
+\end{lstlisting}
+
+\subsubsection{Qualité du jeu généré}
+Sur l'évaluation complète (\(N=300\) tuiles de test par protocole), les images générées
+par la Variante~C atteignent en protocole Contrôlé un PSNR intra-nuage de
+\textbf{26,14~dB} (contre 6,16~dB pour l'entrée nuageuse et 13,46~dB pour l'inpainting
+Telea), une erreur hors nuages \(\text{MAE}_{\text{out}}=0{,}0213\), et un accord de classe
+EuroSAT de \textbf{45,00\,\%} (contre 22,22\,\% pour l'image nuageuse). La carte
+d'incertitude est corrélée à l'erreur réelle (Pearson \(r=+0{,}52\) pour la Variante~C,
+\(+0{,}67\) pour la Variante~B), et aucune image générée n'est un quasi-doublon d'une
+tuile d'entraînement (0,00\,\%).
+
+\paragraph{Précaution d'usage.} Sous une couverture très forte (\(>60\,\%\)), l'image générée
+est une \emph{reconstruction plausible} conditionnée par le contexte visible, et non une
+observation physique. Elle doit toujours être accompagnée de sa carte d'incertitude
+\texttt{uncertainty\_var}, fournie à cet effet dans chaque archive.
+
+% ---------------------------------------------------------------------
+\begin{thebibliography}{9}
+\bibitem{ebel2021} P.~Ebel, A.~Meraner, M.~Schmitt et X.~X.~Zhu,
+  « Multisensor data fusion for cloud removal in global and all-season Sentinel-2 imagery »,
+  \emph{IEEE Trans. Geosci. Remote Sens.}, vol.~59, no.~7, p.~5866--5878, 2021.
+\bibitem{helber2019} P.~Helber, B.~Bischke, A.~Dengel et D.~Borth,
+  « EuroSAT: A novel dataset and deep learning benchmark for land use and land cover
+  classification », \emph{IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens.},
+  vol.~12, no.~7, p.~2217--2226, 2019.
+\end{thebibliography}
+
+\end{document}
