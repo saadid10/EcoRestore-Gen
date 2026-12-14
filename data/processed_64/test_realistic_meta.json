@@ -1,0 +1,4802 @@
+[
+  {
+    "roi": "ROI_42",
+    "patch_id": "713.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.144775390625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "713.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.184326171875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "780.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.2578125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "570.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.130859375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "570.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.28369140625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "670.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.239990234375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "672.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.165283203125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "762.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.16064453125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "78.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.181884765625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "78.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.200927734375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "52.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.125732421875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "608.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.177734375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "827.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.11328125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "226.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.169189453125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "661.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.22119140625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "440.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.13671875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "102.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.28515625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "505.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.078857421875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "321.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.211669921875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "321.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.137939453125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "560.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.074951171875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "236.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.0927734375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "765.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.271728515625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "100.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.06103515625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "100.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.117919921875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "392.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.1044921875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "458.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.067626953125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "84.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.140869140625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "188.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.09228515625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "821.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.243408203125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "821.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.15966796875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "704.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.068603515625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "676.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.13427734375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "154.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.206298828125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "154.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.174072265625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "616.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.079345703125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "119.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.255859375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "38.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.067626953125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "242.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.2509765625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "497.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.23779296875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "511.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.27880859375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "834.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.124755859375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "633.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.05224609375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "263.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.16162109375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "643.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.1533203125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "334.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.15576171875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "56.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.1875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "768.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.15283203125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "503.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.250732421875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "159.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.19970703125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "159.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.114501953125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "750.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.18115234375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "190.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.07177734375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "190.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.055908203125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "424.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.184326171875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "77.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.2080078125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "122.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.261474609375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "247.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.1279296875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "379.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.251220703125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "510.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.253662109375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "502.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.136474609375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "158.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.1513671875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "359.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.119384765625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "359.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.05029296875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "516.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.10986328125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "604.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.07958984375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "604.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.175048828125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "238.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.091064453125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "771.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.1279296875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "642.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.251220703125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "52.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.0869140625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "608.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.109375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "657.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.198974609375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "657.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.176025390625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "656.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.110107421875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "656.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.083740234375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "629.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.071533203125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "134.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.106201171875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "134.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.059326171875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "489.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.121337890625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "489.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.1962890625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "85.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.112060546875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "510.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.05859375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "687.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.15087890625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "122.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.06591796875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "665.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.072021484375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "665.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.14208984375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "482.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.273193359375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "268.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.123046875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "656.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.24267578125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "235.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.060302734375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "827.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.102294921875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "624.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.156982421875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "308.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.198974609375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "445.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.07568359375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "356.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.17333984375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "227.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.156982421875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "227.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.16650390625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "367.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.1025390625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "405.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.118896484375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "405.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.103515625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "485.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.0791015625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "407.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.062255859375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "786.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.1337890625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "184.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.140869140625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "184.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.160888671875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "214.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.23388671875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "49.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.119384765625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "814.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.270751953125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "814.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.2255859375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "171.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.06884765625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "142.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.060302734375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "474.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.162841796875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "357.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.273681640625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "628.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.205322265625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "178.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.087646484375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "265.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.106689453125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "662.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.232666015625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "183.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.23779296875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "575.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.216552734375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "575.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.17138671875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "372.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.10791015625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "817.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.170654296875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "817.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.083251953125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "220.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.291015625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "64.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.066162109375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "327.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.1953125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "749.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.235595703125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "749.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.232177734375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "233.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.254638671875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "233.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.151123046875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "620.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.285400390625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "669.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.266845703125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "462.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.05810546875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "402.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.0517578125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "402.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.260498046875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "97.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.290283203125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "487.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.053466796875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "487.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.113037109375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "779.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.1357421875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "779.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.28466796875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "765.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.05029296875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "92.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.233642578125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "643.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.081298828125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "68.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.215576171875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "83.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.207275390625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "548.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.10498046875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "123.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.06591796875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "612.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.1484375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "612.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.251220703125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "202.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.1748046875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "730.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.146728515625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "793.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.14453125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "211.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.139892578125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "621.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.2822265625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "383.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.177978515625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "663.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.192626953125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "388.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.264404296875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "722.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.072265625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "715.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.11767578125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "795.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.16845703125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "613.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.055419921875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "613.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.2216796875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "108.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.067138671875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "569.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.196533203125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "328.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.126708984375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "449.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.29296875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "241.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.064697265625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "241.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.205322265625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "459.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.0849609375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "118.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.278076171875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "433.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.1494140625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "57.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.232666015625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "717.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.2890625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "42.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.25146484375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "385.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.111083984375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "385.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.218017578125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "190.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.231689453125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "596.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.191162109375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "695.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.19580078125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "490.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.060302734375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "537.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.14990234375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "483.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.164794921875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "209.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.291015625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "365.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.268310546875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "838.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.105224609375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "693.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.24853515625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "784.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.22021484375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "235.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.064208984375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "302.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.106201171875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "90.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.061279296875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "90.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.094482421875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "644.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.11279296875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "194.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.11279296875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "66.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.273193359375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "198.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.16650390625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "198.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.156982421875,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "371.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.083740234375,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "96.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.12939453125,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "794.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.191650390625,
+    "bin": "low"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "143.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.396484375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "537.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.361328125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "537.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.5390625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "662.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.499267578125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "504.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.5302734375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "376.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.551513671875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "672.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.36669921875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "52.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.53515625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "827.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.5546875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "337.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.545166015625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "102.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.38134765625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "56.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.511962890625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "773.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.57958984375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "374.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.437744140625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "501.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.462646484375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "765.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.548095703125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "103.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.356689453125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "682.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.512939453125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "46.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.435791015625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "676.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.32470703125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "105.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.391845703125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "175.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.531005859375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "627.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.533203125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "373.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.3173828125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "38.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.451171875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "561.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.52294921875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "750.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.443359375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "56.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.44775390625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "274.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.357177734375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "187.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.478515625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "77.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.54443359375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "811.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.45947265625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "811.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.452880859375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "122.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.590087890625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "208.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.323486328125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "208.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.326416015625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "502.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.48681640625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "158.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.310791015625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "683.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.559326171875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "583.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.53125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "583.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.350830078125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "761.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.496826171875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "774.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.57958984375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "494.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.338134765625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "719.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.42578125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "719.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.500244140625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "475.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.593017578125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "144.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.51611328125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "634.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.527099609375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "793.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.52197265625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "793.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.4736328125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "687.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.304931640625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "656.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.52587890625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "828.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.542236328125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "676.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.547607421875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "296.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.56298828125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "222.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.577880859375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "235.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.300048828125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "497.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.59619140625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "215.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.575927734375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "215.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.54541015625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "84.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.427490234375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "285.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.505859375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "356.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.451904296875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "495.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.453369140625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "367.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.57763671875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "663.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.4482421875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "207.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.449462890625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "816.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.5927734375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "252.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.35693359375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "381.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.54150390625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "485.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.417236328125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "795.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.345458984375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "795.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.3896484375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "767.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.395263671875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "171.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.3359375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "357.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.451904296875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "343.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.599365234375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "321.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.4892578125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "621.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.4130859375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "621.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.59375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "158.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.46533203125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "509.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.318359375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "220.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.569580078125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "470.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.34375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "52.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.59765625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "52.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.350830078125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "779.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.454345703125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "779.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.4716796875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "497.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.56982421875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "595.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.4580078125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "128.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.5068359375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "325.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.48046875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "273.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.57421875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "286.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.39501953125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "286.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.410400390625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "548.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.316650390625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "123.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.33056640625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "38.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.41943359375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "750.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.453369140625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "115.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.55517578125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "202.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.38037109375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "400.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.452880859375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "730.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.381103515625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "793.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.3896484375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "211.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.35302734375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "621.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.474609375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "223.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.4658203125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "63.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.412841796875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "388.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.341796875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "470.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.309814453125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "722.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.453369140625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "715.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.41357421875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "328.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.39892578125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "200.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.406982421875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "76.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.435791015625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "449.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.3603515625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "764.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.58056640625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "70.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.441650390625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "617.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.46923828125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "648.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.559326171875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "813.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.569091796875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "343.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.518798828125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "343.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.372802734375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "433.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.3076171875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "314.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.563232421875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "717.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.5537109375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "341.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.381103515625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "584.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.5029296875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "596.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.361083984375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "630.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.48486328125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "209.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.356201171875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "257.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.583251953125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "179.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.433837890625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "397.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.345947265625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "270.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.320556640625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "202.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.560791015625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "644.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.331298828125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "818.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.499755859375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "194.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.50537109375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "514.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.3115234375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "822.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.36328125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "280.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.5537109375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "624.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.541748046875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "624.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.408203125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "762.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.496826171875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "244.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.417724609375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "96.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.34423828125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "794.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.40625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "823.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.414794921875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "460.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.373291015625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "427.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.352783203125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "472.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.458984375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "179.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.498291015625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "179.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.313232421875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "697.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.467529296875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "423.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.486328125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "495.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.32763671875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "625.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.494873046875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "523.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.431640625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "523.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.3125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "47.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.3486328125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "234.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.506103515625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "705.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.343017578125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "761.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.39453125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "715.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.58154296875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "715.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.547119140625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "402.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.5400390625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "534.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.399658203125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "115.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.32568359375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "822.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.339111328125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "102.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.47412109375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "814.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.341796875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "342.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.3974609375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "342.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.43896484375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "732.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.573974609375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "732.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.392333984375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "327.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.586181640625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "698.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.467529296875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "476.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.36376953125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "476.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.476806640625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "806.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.5859375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "44.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.44189453125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "621.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.59228515625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "80.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.32177734375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "736.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.54541015625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "66.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.408935546875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "560.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.370361328125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "513.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.475830078125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "368.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.437744140625,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "403.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.382568359375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "63.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.514892578125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "127.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.499267578125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "153.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.364013671875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "153.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.57470703125,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "490.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.518310546875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "351.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.495849609375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "704.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.383544921875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "647.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.33935546875,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "647.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.384521484375,
+    "bin": "mid"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "143.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.642578125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "482.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.605224609375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "482.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.930419921875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "333.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.834228515625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "376.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.689697265625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "401.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.706787109375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "401.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.734619140625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "380.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.87841796875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "380.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.952880859375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "819.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.66748046875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "690.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.916748046875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "289.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.870361328125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "289.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.912353515625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "96.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.868408203125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "337.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.885986328125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "226.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.6982421875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "661.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.61572265625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "197.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.876220703125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "197.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.60595703125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "201.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.7421875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "515.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.93115234375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "626.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.756103515625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "626.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.85205078125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "374.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.615966796875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "501.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.70703125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "156.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.876953125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "458.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.92138671875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "779.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.894775390625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "779.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.750244140625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "616.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.7578125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "119.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.672119140625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "808.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.8173828125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "808.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.838134765625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "343.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.914794921875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "343.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.7587890625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "799.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.716064453125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "627.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.756103515625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "373.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.900634765625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "84.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.927490234375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "121.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.826904296875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "561.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.950927734375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "563.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.687744140625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "750.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.852783203125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "643.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.677978515625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "334.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.62109375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "329.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.87548828125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "329.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.6083984375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "274.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.602294921875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "791.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.68115234375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "187.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.67919921875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "691.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.705810546875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "691.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.826416015625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "309.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.62109375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "424.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.606689453125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "835.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.88720703125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "835.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.748046875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "525.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.94677734375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "525.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.610595703125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "379.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.7099609375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "700.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.674072265625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "700.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.854248046875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "399.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.9365234375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "399.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.860595703125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "683.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.77197265625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "761.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.75927734375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "774.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.948974609375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "494.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.600341796875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "429.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.9365234375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "519.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.787109375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "475.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.937255859375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "415.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.858154296875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "415.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.850341796875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "52.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.897216796875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "608.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.60302734375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "663.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.6142578125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "663.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.754638671875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "804.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.8994140625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "804.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.886962890625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "670.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.719970703125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "670.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.72607421875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "144.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.7900390625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "652.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.73974609375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "529.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.8798828125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "529.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.91015625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "629.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.73779296875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "634.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.64111328125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "199.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.7548828125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "640.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.912841796875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "640.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.76416015625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "424.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.75732421875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "328.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.941650390625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "328.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.94189453125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "510.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.73046875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "832.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.6669921875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "832.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.86328125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "210.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.88427734375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "210.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.771484375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "482.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.9423828125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "659.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.822998046875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "828.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.740966796875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "676.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.62255859375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "296.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.788818359375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "497.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.800537109375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "526.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.71875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "827.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.8740234375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "308.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.94775390625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "495.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.914794921875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "663.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.88916015625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "805.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.829833984375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "805.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.701416015625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "816.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.913818359375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "252.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.795166015625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "381.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.87841796875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "142.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.94775390625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "142.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.67822265625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "49.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.841064453125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "647.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.9580078125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "647.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.724853515625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "767.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.682861328125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "788.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.913818359375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "788.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.95556640625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "184.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.826171875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "184.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.69091796875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "178.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.75146484375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "343.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.605712890625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "265.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.65771484375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "662.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.870849609375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "379.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.60107421875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "379.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.690673828125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "777.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.679443359375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "777.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.6845703125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "187.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.69677734375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "183.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.65185546875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "400.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.844482421875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "400.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.946044921875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "507.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.947021484375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "352.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.653076171875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "352.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.6708984375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "470.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.79736328125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "372.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.73828125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "372.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.732666015625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "497.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.901611328125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "478.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.947021484375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "765.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.820068359375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "501.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.6416015625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "501.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.64453125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "205.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.79296875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "325.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.93115234375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "273.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.638427734375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "38.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.91796875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "38.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.659912109375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "791.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.740966796875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "791.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.77783203125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "383.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.8955078125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "470.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.65966796875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "136.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.907470703125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "311.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.60693359375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "311.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.694091796875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "212.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.826171875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "212.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.66748046875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "617.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.7509765625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "813.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.717529296875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "118.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.672119140625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "827.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.794677734375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "827.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.76953125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "584.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.77587890625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "190.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.722900390625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "490.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.925537109375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "741.tif",
+    "x": 128,
+    "y": 192,
+    "cloud_coverage": 0.80224609375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "365.tif",
+    "x": 64,
+    "y": 128,
+    "cloud_coverage": 0.843017578125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "838.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.927490234375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "179.tif",
+    "x": 128,
+    "y": 128,
+    "cloud_coverage": 0.898681640625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "490.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.921875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "784.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.788330078125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "202.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.78662109375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "302.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.638427734375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "818.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.6416015625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "66.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.79931640625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "371.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.611572265625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "822.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.89599609375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "762.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.837890625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "244.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.678955078125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "512.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.9287109375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "773.tif",
+    "x": 64,
+    "y": 0,
+    "cloud_coverage": 0.819091796875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "823.tif",
+    "x": 128,
+    "y": 0,
+    "cloud_coverage": 0.627197265625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "427.tif",
+    "x": 0,
+    "y": 192,
+    "cloud_coverage": 0.61572265625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "316.tif",
+    "x": 192,
+    "y": 128,
+    "cloud_coverage": 0.764404296875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "316.tif",
+    "x": 192,
+    "y": 192,
+    "cloud_coverage": 0.639404296875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "369.tif",
+    "x": 192,
+    "y": 64,
+    "cloud_coverage": 0.731201171875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "99.tif",
+    "x": 0,
+    "y": 0,
+    "cloud_coverage": 0.64208984375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "564.tif",
+    "x": 0,
+    "y": 128,
+    "cloud_coverage": 0.71533203125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "40.tif",
+    "x": 192,
+    "y": 0,
+    "cloud_coverage": 0.908203125,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "40.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.92041015625,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_146",
+    "patch_id": "196.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.956787109375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_62",
+    "patch_id": "697.tif",
+    "x": 128,
+    "y": 64,
+    "cloud_coverage": 0.646240234375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_42",
+    "patch_id": "495.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.701171875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "55.tif",
+    "x": 0,
+    "y": 64,
+    "cloud_coverage": 0.73046875,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_47",
+    "patch_id": "55.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.88037109375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "89.tif",
+    "x": 64,
+    "y": 192,
+    "cloud_coverage": 0.820068359375,
+    "bin": "high"
+  },
+  {
+    "roi": "ROI_64",
+    "patch_id": "765.tif",
+    "x": 64,
+    "y": 64,
+    "cloud_coverage": 0.71044921875,
+    "bin": "high"
+  }
+]

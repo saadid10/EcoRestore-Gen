@@ -1,0 +1,40 @@
+{
+  "classes": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ],
+  "num_train": 21600,
+  "num_val": 5400,
+  "per_seed": [
+    {
+      "seed": 42,
+      "val_acc": 98.519,
+      "val_macro_f1": 98.45,
+      "seconds": 91.25
+    },
+    {
+      "seed": 123,
+      "val_acc": 98.63,
+      "val_macro_f1": 98.571,
+      "seconds": 99.48
+    },
+    {
+      "seed": 456,
+      "val_acc": 98.648,
+      "val_macro_f1": 98.592,
+      "seconds": 97.83
+    }
+  ],
+  "val_acc_mean": 98.6,
+  "val_acc_std": 0.06,
+  "val_macro_f1_mean": 98.54,
+  "val_macro_f1_std": 0.06
+}

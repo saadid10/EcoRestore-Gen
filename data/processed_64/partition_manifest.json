@@ -1,0 +1,153 @@
+{
+  "dataset": "SEN12MS-CR (ROIs2017_winter, Sentinel-2 RGB B4/B3/B2)",
+  "crop_size_px": 64,
+  "ground_sampling_distance_m": 10,
+  "reflectance_clip_dn": [
+    0,
+    3200
+  ],
+  "cloud_detector": {
+    "type": "Documented RGB visible-blue luminance & chromatic saturation threshold + morphology",
+    "tau_calibrated_on_val": 0.2,
+    "max_saturation": 0.45,
+    "val_iou_vs_temporal_diff": 0.599,
+    "val_clear_false_positive_rate": 0.0069
+  },
+  "roi_partitions": {
+    "train": [
+      "ROI_22",
+      "ROI_63",
+      "ROI_8",
+      "ROI_81",
+      "ROI_130",
+      "ROI_59",
+      "ROI_21",
+      "ROI_61",
+      "ROI_104",
+      "ROI_25",
+      "ROI_108",
+      "ROI_94",
+      "ROI_84",
+      "ROI_107",
+      "ROI_55",
+      "ROI_75",
+      "ROI_116",
+      "ROI_49"
+    ],
+    "val": [
+      "ROI_135",
+      "ROI_102",
+      "ROI_68",
+      "ROI_112"
+    ],
+    "test": [
+      "ROI_47",
+      "ROI_146",
+      "ROI_42",
+      "ROI_64",
+      "ROI_62"
+    ]
+  },
+  "splits": {
+    "train_controlled": {
+      "num_crops": 5400,
+      "rois_present": [
+        "ROI_104",
+        "ROI_107",
+        "ROI_108",
+        "ROI_116",
+        "ROI_130",
+        "ROI_21",
+        "ROI_22",
+        "ROI_25",
+        "ROI_49",
+        "ROI_55",
+        "ROI_59",
+        "ROI_61",
+        "ROI_63",
+        "ROI_75",
+        "ROI_81",
+        "ROI_84",
+        "ROI_94"
+      ],
+      "count_lt_30": 2072,
+      "count_30_60": 1569,
+      "count_gt_60": 1759
+    },
+    "train_realistic": {
+      "num_crops": 5400,
+      "rois_present": [
+        "ROI_104",
+        "ROI_107",
+        "ROI_108",
+        "ROI_116",
+        "ROI_130",
+        "ROI_21",
+        "ROI_22",
+        "ROI_25",
+        "ROI_49",
+        "ROI_55",
+        "ROI_59",
+        "ROI_61",
+        "ROI_63",
+        "ROI_75",
+        "ROI_81",
+        "ROI_84",
+        "ROI_94"
+      ],
+      "count_lt_30": 1800,
+      "count_30_60": 1800,
+      "count_gt_60": 1800
+    },
+    "val_controlled": {
+      "num_crops": 450,
+      "rois_present": [
+        "ROI_102",
+        "ROI_112",
+        "ROI_135",
+        "ROI_68"
+      ],
+      "count_lt_30": 171,
+      "count_30_60": 134,
+      "count_gt_60": 145
+    },
+    "val_realistic": {
+      "num_crops": 450,
+      "rois_present": [
+        "ROI_102",
+        "ROI_112",
+        "ROI_135",
+        "ROI_68"
+      ],
+      "count_lt_30": 150,
+      "count_30_60": 150,
+      "count_gt_60": 150
+    },
+    "test_controlled": {
+      "num_crops": 600,
+      "rois_present": [
+        "ROI_146",
+        "ROI_42",
+        "ROI_47",
+        "ROI_62",
+        "ROI_64"
+      ],
+      "count_lt_30": 205,
+      "count_30_60": 184,
+      "count_gt_60": 211
+    },
+    "test_realistic": {
+      "num_crops": 600,
+      "rois_present": [
+        "ROI_146",
+        "ROI_42",
+        "ROI_47",
+        "ROI_62",
+        "ROI_64"
+      ],
+      "count_lt_30": 200,
+      "count_30_60": 200,
+      "count_gt_60": 200
+    }
+  }
+}

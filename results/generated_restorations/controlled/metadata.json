@@ -1,0 +1,690 @@
+{
+  "generator": "EcoRestore Gen \u2014 Variant C (Conditional DDPM + Mask + Preservation Loss)",
+  "trained_from_scratch": true,
+  "resolution_px": 64,
+  "sampling": {
+    "sampler": "DDIM",
+    "steps": 40,
+    "eta": 0.5,
+    "num_samples_averaged": 5
+  },
+  "protocol": "controlled",
+  "num_exported_items": 75,
+  "items": [
+    {
+      "id": "controlled_lt30_0000_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.0801,
+      "roi": "ROI_64",
+      "restored_png": "controlled/lt30/controlled_lt30_0000_ROI_64_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0000_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0001_ROI_42",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.1445,
+      "roi": "ROI_42",
+      "restored_png": "controlled/lt30/controlled_lt30_0001_ROI_42_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0001_ROI_42_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0002_ROI_146",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.1936,
+      "roi": "ROI_146",
+      "restored_png": "controlled/lt30/controlled_lt30_0002_ROI_146_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0002_ROI_146_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0003_ROI_62",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.1738,
+      "roi": "ROI_62",
+      "restored_png": "controlled/lt30/controlled_lt30_0003_ROI_62_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0003_ROI_62_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0004_ROI_42",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.1975,
+      "roi": "ROI_42",
+      "restored_png": "controlled/lt30/controlled_lt30_0004_ROI_42_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0004_ROI_42_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0005_ROI_47",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.2498,
+      "roi": "ROI_47",
+      "restored_png": "controlled/lt30/controlled_lt30_0005_ROI_47_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0005_ROI_47_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0006_ROI_62",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.2031,
+      "roi": "ROI_62",
+      "restored_png": "controlled/lt30/controlled_lt30_0006_ROI_62_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0006_ROI_62_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0007_ROI_146",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.2556,
+      "roi": "ROI_146",
+      "restored_png": "controlled/lt30/controlled_lt30_0007_ROI_146_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0007_ROI_146_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0008_ROI_146",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.1057,
+      "roi": "ROI_146",
+      "restored_png": "controlled/lt30/controlled_lt30_0008_ROI_146_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0008_ROI_146_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0009_ROI_47",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.186,
+      "roi": "ROI_47",
+      "restored_png": "controlled/lt30/controlled_lt30_0009_ROI_47_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0009_ROI_47_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0010_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.1194,
+      "roi": "ROI_64",
+      "restored_png": "controlled/lt30/controlled_lt30_0010_ROI_64_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0010_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0011_ROI_42",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.0745,
+      "roi": "ROI_42",
+      "restored_png": "controlled/lt30/controlled_lt30_0011_ROI_42_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0011_ROI_42_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0012_ROI_146",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.1179,
+      "roi": "ROI_146",
+      "restored_png": "controlled/lt30/controlled_lt30_0012_ROI_146_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0012_ROI_146_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0013_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.1396,
+      "roi": "ROI_64",
+      "restored_png": "controlled/lt30/controlled_lt30_0013_ROI_64_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0013_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0014_ROI_146",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.0222,
+      "roi": "ROI_146",
+      "restored_png": "controlled/lt30/controlled_lt30_0014_ROI_146_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0014_ROI_146_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0015_ROI_42",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.0654,
+      "roi": "ROI_42",
+      "restored_png": "controlled/lt30/controlled_lt30_0015_ROI_42_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0015_ROI_42_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0016_ROI_62",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.1775,
+      "roi": "ROI_62",
+      "restored_png": "controlled/lt30/controlled_lt30_0016_ROI_62_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0016_ROI_62_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0017_ROI_42",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.2183,
+      "roi": "ROI_42",
+      "restored_png": "controlled/lt30/controlled_lt30_0017_ROI_42_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0017_ROI_42_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0018_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.1011,
+      "roi": "ROI_64",
+      "restored_png": "controlled/lt30/controlled_lt30_0018_ROI_64_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0018_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0019_ROI_146",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.074,
+      "roi": "ROI_146",
+      "restored_png": "controlled/lt30/controlled_lt30_0019_ROI_146_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0019_ROI_146_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0020_ROI_42",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.0823,
+      "roi": "ROI_42",
+      "restored_png": "controlled/lt30/controlled_lt30_0020_ROI_42_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0020_ROI_42_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0021_ROI_62",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.2698,
+      "roi": "ROI_62",
+      "restored_png": "controlled/lt30/controlled_lt30_0021_ROI_62_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0021_ROI_62_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0022_ROI_42",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.1167,
+      "roi": "ROI_42",
+      "restored_png": "controlled/lt30/controlled_lt30_0022_ROI_42_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0022_ROI_42_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0023_ROI_42",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.0989,
+      "roi": "ROI_42",
+      "restored_png": "controlled/lt30/controlled_lt30_0023_ROI_42_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0023_ROI_42_bundle.npz"
+    },
+    {
+      "id": "controlled_lt30_0024_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "lt30",
+      "cloud_coverage": 0.156,
+      "roi": "ROI_64",
+      "restored_png": "controlled/lt30/controlled_lt30_0024_ROI_64_restored.png",
+      "bundle_npz": "controlled/lt30/controlled_lt30_0024_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0100_ROI_47",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.3132,
+      "roi": "ROI_47",
+      "restored_png": "controlled/30_60/controlled_30_60_0100_ROI_47_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0100_ROI_47_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0101_ROI_47",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.3381,
+      "roi": "ROI_47",
+      "restored_png": "controlled/30_60/controlled_30_60_0101_ROI_47_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0101_ROI_47_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0102_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.3425,
+      "roi": "ROI_64",
+      "restored_png": "controlled/30_60/controlled_30_60_0102_ROI_64_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0102_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0103_ROI_42",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.3247,
+      "roi": "ROI_42",
+      "restored_png": "controlled/30_60/controlled_30_60_0103_ROI_42_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0103_ROI_42_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0104_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.3042,
+      "roi": "ROI_64",
+      "restored_png": "controlled/30_60/controlled_30_60_0104_ROI_64_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0104_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0105_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.407,
+      "roi": "ROI_64",
+      "restored_png": "controlled/30_60/controlled_30_60_0105_ROI_64_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0105_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0106_ROI_146",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.3743,
+      "roi": "ROI_146",
+      "restored_png": "controlled/30_60/controlled_30_60_0106_ROI_146_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0106_ROI_146_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0107_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.3916,
+      "roi": "ROI_64",
+      "restored_png": "controlled/30_60/controlled_30_60_0107_ROI_64_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0107_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0108_ROI_146",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.3157,
+      "roi": "ROI_146",
+      "restored_png": "controlled/30_60/controlled_30_60_0108_ROI_146_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0108_ROI_146_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0109_ROI_146",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.323,
+      "roi": "ROI_146",
+      "restored_png": "controlled/30_60/controlled_30_60_0109_ROI_146_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0109_ROI_146_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0110_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.3267,
+      "roi": "ROI_64",
+      "restored_png": "controlled/30_60/controlled_30_60_0110_ROI_64_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0110_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0111_ROI_47",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.3018,
+      "roi": "ROI_47",
+      "restored_png": "controlled/30_60/controlled_30_60_0111_ROI_47_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0111_ROI_47_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0112_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.3257,
+      "roi": "ROI_64",
+      "restored_png": "controlled/30_60/controlled_30_60_0112_ROI_64_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0112_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0113_ROI_47",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.3,
+      "roi": "ROI_47",
+      "restored_png": "controlled/30_60/controlled_30_60_0113_ROI_47_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0113_ROI_47_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0114_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.3301,
+      "roi": "ROI_64",
+      "restored_png": "controlled/30_60/controlled_30_60_0114_ROI_64_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0114_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0115_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.3125,
+      "roi": "ROI_64",
+      "restored_png": "controlled/30_60/controlled_30_60_0115_ROI_64_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0115_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0116_ROI_47",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.4351,
+      "roi": "ROI_47",
+      "restored_png": "controlled/30_60/controlled_30_60_0116_ROI_47_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0116_ROI_47_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0117_ROI_62",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.4297,
+      "roi": "ROI_62",
+      "restored_png": "controlled/30_60/controlled_30_60_0117_ROI_62_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0117_ROI_62_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0118_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.5234,
+      "roi": "ROI_64",
+      "restored_png": "controlled/30_60/controlled_30_60_0118_ROI_64_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0118_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0119_ROI_42",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.5647,
+      "roi": "ROI_42",
+      "restored_png": "controlled/30_60/controlled_30_60_0119_ROI_42_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0119_ROI_42_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0120_ROI_47",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.512,
+      "roi": "ROI_47",
+      "restored_png": "controlled/30_60/controlled_30_60_0120_ROI_47_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0120_ROI_47_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0121_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.5955,
+      "roi": "ROI_64",
+      "restored_png": "controlled/30_60/controlled_30_60_0121_ROI_64_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0121_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0122_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.5793,
+      "roi": "ROI_64",
+      "restored_png": "controlled/30_60/controlled_30_60_0122_ROI_64_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0122_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0123_ROI_62",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.4414,
+      "roi": "ROI_62",
+      "restored_png": "controlled/30_60/controlled_30_60_0123_ROI_62_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0123_ROI_62_bundle.npz"
+    },
+    {
+      "id": "controlled_30_60_0124_ROI_146",
+      "protocol": "controlled",
+      "coverage_bin": "30_60",
+      "cloud_coverage": 0.5198,
+      "roi": "ROI_146",
+      "restored_png": "controlled/30_60/controlled_30_60_0124_ROI_146_restored.png",
+      "bundle_npz": "controlled/30_60/controlled_30_60_0124_ROI_146_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0200_ROI_47",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6018,
+      "roi": "ROI_47",
+      "restored_png": "controlled/gt60/controlled_gt60_0200_ROI_47_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0200_ROI_47_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0201_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.656,
+      "roi": "ROI_64",
+      "restored_png": "controlled/gt60/controlled_gt60_0201_ROI_64_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0201_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0202_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.7063,
+      "roi": "ROI_64",
+      "restored_png": "controlled/gt60/controlled_gt60_0202_ROI_64_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0202_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0203_ROI_47",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6816,
+      "roi": "ROI_47",
+      "restored_png": "controlled/gt60/controlled_gt60_0203_ROI_47_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0203_ROI_47_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0204_ROI_146",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6548,
+      "roi": "ROI_146",
+      "restored_png": "controlled/gt60/controlled_gt60_0204_ROI_146_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0204_ROI_146_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0205_ROI_42",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.658,
+      "roi": "ROI_42",
+      "restored_png": "controlled/gt60/controlled_gt60_0205_ROI_42_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0205_ROI_42_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0206_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6318,
+      "roi": "ROI_64",
+      "restored_png": "controlled/gt60/controlled_gt60_0206_ROI_64_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0206_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0207_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6255,
+      "roi": "ROI_64",
+      "restored_png": "controlled/gt60/controlled_gt60_0207_ROI_64_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0207_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0208_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6636,
+      "roi": "ROI_64",
+      "restored_png": "controlled/gt60/controlled_gt60_0208_ROI_64_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0208_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0209_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6047,
+      "roi": "ROI_64",
+      "restored_png": "controlled/gt60/controlled_gt60_0209_ROI_64_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0209_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0210_ROI_47",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6755,
+      "roi": "ROI_47",
+      "restored_png": "controlled/gt60/controlled_gt60_0210_ROI_47_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0210_ROI_47_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0211_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6309,
+      "roi": "ROI_64",
+      "restored_png": "controlled/gt60/controlled_gt60_0211_ROI_64_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0211_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0212_ROI_42",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6079,
+      "roi": "ROI_42",
+      "restored_png": "controlled/gt60/controlled_gt60_0212_ROI_42_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0212_ROI_42_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0213_ROI_146",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.603,
+      "roi": "ROI_146",
+      "restored_png": "controlled/gt60/controlled_gt60_0213_ROI_146_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0213_ROI_146_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0214_ROI_47",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.7878,
+      "roi": "ROI_47",
+      "restored_png": "controlled/gt60/controlled_gt60_0214_ROI_47_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0214_ROI_47_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0215_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6321,
+      "roi": "ROI_64",
+      "restored_png": "controlled/gt60/controlled_gt60_0215_ROI_64_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0215_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0216_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6121,
+      "roi": "ROI_64",
+      "restored_png": "controlled/gt60/controlled_gt60_0216_ROI_64_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0216_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0217_ROI_42",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6343,
+      "roi": "ROI_42",
+      "restored_png": "controlled/gt60/controlled_gt60_0217_ROI_42_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0217_ROI_42_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0218_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.708,
+      "roi": "ROI_64",
+      "restored_png": "controlled/gt60/controlled_gt60_0218_ROI_64_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0218_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0219_ROI_47",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.637,
+      "roi": "ROI_47",
+      "restored_png": "controlled/gt60/controlled_gt60_0219_ROI_47_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0219_ROI_47_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0220_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6924,
+      "roi": "ROI_64",
+      "restored_png": "controlled/gt60/controlled_gt60_0220_ROI_64_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0220_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0221_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6721,
+      "roi": "ROI_64",
+      "restored_png": "controlled/gt60/controlled_gt60_0221_ROI_64_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0221_ROI_64_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0222_ROI_47",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6616,
+      "roi": "ROI_47",
+      "restored_png": "controlled/gt60/controlled_gt60_0222_ROI_47_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0222_ROI_47_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0223_ROI_47",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.6287,
+      "roi": "ROI_47",
+      "restored_png": "controlled/gt60/controlled_gt60_0223_ROI_47_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0223_ROI_47_bundle.npz"
+    },
+    {
+      "id": "controlled_gt60_0224_ROI_64",
+      "protocol": "controlled",
+      "coverage_bin": "gt60",
+      "cloud_coverage": 0.7549,
+      "roi": "ROI_64",
+      "restored_png": "controlled/gt60/controlled_gt60_0224_ROI_64_restored.png",
+      "bundle_npz": "controlled/gt60/controlled_gt60_0224_ROI_64_bundle.npz"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Raw & heavy processed arrays (do not redistribute bulk source data)
+data/raw/
+data/processed/
+data/processed_64/*.npz
+data/eurosat/
+
+# Keep partition manifest, logs, figures, and reusable evaluation sample bundle
+!data/processed_64/partition_manifest.json
+
+# Model checkpoints (kept locally / upload via GitHub Releases if needed)
+checkpoints/*.pth
+
+# Presentation / defense artifacts & legacy drafts (keep repository clean)
+Presentation_*.pptx
+GUIDE_SOUTENANCE_PROF.md
+scripts/generate_pptx.py
+DEMO_LIVE_RESULT.png
+notebooks/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
