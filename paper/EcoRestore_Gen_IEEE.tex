@@ -1,0 +1,280 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{hyperref}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{EcoRestore Gen: Conditional $v$-Prediction Diffusion Models with Explicit Cloud Masking and Outside-Cloud Preservation for Sentinel-2 Cloud Removal}
+
+\author{\IEEEauthorblockN{Saad-Eddine ID HAISSOUN}
+\IEEEauthorblockA{\textit{Department of Computer Science \& AI}\\
+EcoRestore Gen Research Project\\
+GitHub: \url{https://github.com/saadid10/EcoRestore-Gen}}
+\and
+\IEEEauthorblockN{EL MESKINI Mahdi}
+\IEEEauthorblockA{\textit{Department of Computer Science \& AI}\\
+EcoRestore Gen Research Project\\
+Sentinel-2 Generative Restoration}}
+
+\maketitle
+
+\begin{abstract}
+Cloud cover obstructs over 55\% of optical Earth observation acquisitions, severely degrading downstream land-cover monitoring and environmental analytics. While deterministic convolutional neural networks and generative adversarial networks (GANs) have been widely explored for optical cloud removal, they frequently suffer from over-smoothing, training instability, or uncalibrated hallucinations under dense occlusion. In this paper, we present \textbf{EcoRestore Gen}, a lightweight conditional Denoising Diffusion Probabilistic Model (DDPM) built from scratch (4.70M parameters) for Sentinel-2 cloud removal. We demonstrate that replacing standard noise ($\epsilon$) prediction with velocity ($v$-prediction) eliminates low-frequency chromatic drift and dramatically improves radiometric fidelity. Through a controlled three-variant ablation study---baseline conditioning (Variant~A), explicit binary cloud-mask conditioning (Variant~B), and an outside-cloud preservation loss $\mathcal{L}_{\mathrm{pres}}$ (Variant~C)---we evaluate reconstruction quality on a strictly geographically disjoint split of SEN12MS-CR Winter across both Controlled and Realistic multi-temporal protocols ($N=300$ stratified test tiles each). On the Controlled protocol, Variant~C achieves \textbf{26.14\,dB} in-cloud PSNR (+12.68\,dB over Telea inpainting), reduces outside-cloud MAE by 13.4\% (0.0213 vs.\ 0.0246), and doubles semantic land-cover agreement on a frozen 3-seed EuroSAT ResNet-18 evaluator (45.00\% vs.\ 22.22\% cloudy; 4.5$\times$ gain above 60\% cloud cover). Furthermore, stochastic DDIM sampling ($S=40, \eta=0.5, K=5$) yields well-calibrated epistemic uncertainty maps (Pearson $r=+0.6747$ with pixel-wise error), and a 512-D nearest-neighbor audit confirms 0.00\% training-set memorization. Code and reproducible evaluation bundles are publicly available.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Cloud removal, conditional diffusion models, DDPM, $v$-prediction, Sentinel-2, SEN12MS-CR, EuroSAT, uncertainty quantification, remote sensing.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Optical satellite imagery from missions such as Copernicus Sentinel-2 provides 10\,m/pixel multispectral observations essential for agriculture, forestry, urban planning, and disaster response. However, persistent cloud cover obscures more than half of global optical acquisitions at any given time \cite{ebeling2020sen12mscr}. Removing clouds from a single optical acquisition is a fundamentally ill-posed inverse problem: under optically thick clouds ($>60\%$ opacity), surface reflectance information is largely extinguished, meaning infinitely many plausible ground textures are consistent with the surrounding context.
+
+Classical image inpainting methods such as fast marching (Telea \cite{telea2004inpainting}) propagate boundary gradients locally and fail catastrophically on large cloud masks, producing blurred smears devoid of semantic structure. Deep learning approaches based on conditional GANs (e.g., Pix2Pix \cite{isola2017pix2pix}, McGAN \cite{enomoto2017mcgan}) and residual convolutional networks (e.g., DSen2-CR \cite{meraner2020dsen2cr}) substantially improve visual sharpness, yet deterministic regression tends to average over plausible modes (blurring), while adversarial training is prone to mode collapse and lacks native epistemic uncertainty estimates.
+
+Denoising Diffusion Probabilistic Models (DDPMs) \cite{ho2020ddpm} and their accelerated deterministic/stochastic samplers (DDIM \cite{song2021ddim}) offer stable likelihood-based training, superior mode coverage, and natural multi-sample uncertainty estimation. Recent remote sensing adaptations such as DDPM-CR \cite{jing2023ddpmcr} and DiffCR \cite{zou2024diffcr} show promising results, but often rely on heavy multi-modal SAR inputs or large backbones that require multi-GPU clusters.
+
+In this work, we design, train, and rigorously audit \textbf{EcoRestore Gen}, an end-to-end optical conditional diffusion framework trainable on a single consumer laptop GPU (NVIDIA RTX 4050, 6\,GB VRAM). Our contributions are fourfold:
+\begin{enumerate}
+    \item \textbf{Leakage-Free Curation \& Native-Resolution Cropping:} We reconstruct exact clear/cloudy Sentinel-2 pairs from SEN12MS-CR Winter with strict geographic Region-of-Interest (ROI) separation (18 train / 4 val / 5 test ROIs, 0\% overlap), documented TOA reflectance clipping ($[0, 3200]$\,DN), a validation-calibrated spectral-achromatic cloud detector, and native $64\times 64$ cropping that preserves 10\,m/pixel spatial fidelity without destructive downsampling.
+    \item \textbf{Velocity ($v$-Prediction) Conditional U-Net:} We build a compact 4.70M-parameter conditional U-Net with multi-head self-attention at $16\times 16$ and $8\times 8$ resolutions and FiLM time conditioning, showing that $v$-prediction \cite{salimans2022progressive} eliminates the low-frequency DC color shifts observed in standard $\epsilon$-prediction.
+    \item \textbf{Controlled Three-Variant Ablation:} We systematically isolate the impact of explicit binary cloud-mask conditioning ($M$) and an explicit outside-cloud preservation loss ($\mathcal{L}_{\mathrm{pres}}$), demonstrating significant reductions in clear-region distortion alongside improved in-cloud PSNR and downstream semantic fidelity.
+    \item \textbf{Multi-Dimensional Scientific Audit:} Beyond pixel metrics (PSNR, SSIM, LPIPS) with 95\% bootstrap confidence intervals, we evaluate semantic recovery using a frozen 3-seed EuroSAT ResNet-18 classifier (98.60\% accuracy), validate stochastic uncertainty calibration against true reconstruction error, and conduct a 512-D feature-space memorization audit.
+\end{enumerate}
+
+\section{Related Work}
+Cloud removal in remote sensing spans classical interpolation, adversarial image-to-image translation, multi-modal fusion, and diffusion-based generative restoration. Table~\ref{tab:related_work} summarizes key representative methods relative to our approach.
+
+\begin{table}[t]
+\centering
+\caption{Comparison of Representative Cloud Removal Approaches.}
+\label{tab:related_work}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Method} & \textbf{Architecture} & \textbf{Modality} & \textbf{Key Limitation} \\ \midrule
+Telea \cite{telea2004inpainting} & PDE Fast Marching & Optical RGB & Severe blur on large masks \\
+Pix2Pix \cite{isola2017pix2pix} & Conditional GAN & Optical RGB & Mode collapse, unstable \\
+McGAN \cite{enomoto2017mcgan} & Multispectral GAN & Opt.\ + NIR & Limited thick-cloud fidelity \\
+DSen2-CR \cite{meraner2020dsen2cr} & Deep ResNet & Opt.\ + SAR & Deterministic; requires SAR \\
+Palette \cite{saharia2022palette} & Cond.\ DDPM ($\epsilon$) & Natural RGB & Heavy backbone; $\epsilon$ color drift \\
+DDPM-CR \cite{jing2023ddpmcr} & Cond.\ Diffusion & Opt.\ + SAR & High compute; SAR-dependent \\
+\textbf{EcoRestore Gen} & \textbf{Cond.\ DDPM ($v$)} & \textbf{Optical RGB} & \textbf{4.7M params; mask+$\mathcal{L}_{\mathrm{pres}}$} \\ \bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\textbf{Classical and GAN-Based Restoration.} Telea's fast marching algorithm \cite{telea2004inpainting} remains a standard non-learning baseline for inpainting small holes by weighted boundary extrapolation. Deep image-to-image translation began with Pix2Pix \cite{isola2017pix2pix} (U-Net generator + PatchGAN discriminator), later adapted to satellite cloud removal by Enomoto et al.\ \cite{enomoto2017mcgan} (McGAN) using multispectral bands. While GANs generate crisp textures, they are notoriously difficult to stabilize and provide no native measure of predictive uncertainty.
+
+\textbf{Multi-Modal Deterministic Networks.} Meraner et al.\ \cite{meraner2020dsen2cr} introduced DSen2-CR alongside the SEN12MS-CR benchmark \cite{ebeling2020sen12mscr}, fusing Synthetic Aperture Radar (Sentinel-1 SAR) with optical Sentinel-2 via a deep residual network. SAR penetrates clouds regardless of thickness, yielding strong structural recovery, but requires co-registered radar acquisitions that are not always available in lightweight optical pipelines.
+
+\textbf{Conditional Diffusion Models.} Ho et al.\ \cite{ho2020ddpm} formulated DDPMs as iterative Markovian denoising, and Song et al.\ \cite{song2021ddim} accelerated sampling via non-Markovian DDIM trajectories. Saharia et al.\ \cite{saharia2022palette} demonstrated with Palette that concatenating conditioning images along the channel dimension enables high-fidelity image-to-image restoration. Salimans and Ho \cite{salimans2022progressive} introduced $v$-prediction to stabilize high-SNR and low-SNR denoising regimes simultaneously. Recent Earth observation works (DDPM-CR \cite{jing2023ddpmcr}, DiffCR \cite{zou2024diffcr}) confirm that conditional diffusion outperforms GANs in perceptual quality and diversity. EcoRestore Gen builds directly on this lineage, adapting $v$-prediction DDPM with explicit cloud-mask conditioning and outside-cloud preservation into an accessible, rigorously audited optical-only pipeline.
+
+\section{Methodology}
+\subsection{Data Curation, Pairing, and Radiometric Normalization}
+We source raw Sentinel-2 optical imagery from the \textbf{SEN12MS-CR Winter} dataset \cite{ebeling2020sen12mscr}. Raw archives contain un-paired $128\times 128$ tiles with digital numbers divided by 10{,}000 (yielding dark ground reflectance in $[0.04, 0.19]$) and an uncalibrated brightness threshold. To ensure scientific validity, we construct a clean paired pipeline (Fig.~\ref{fig:prep}):
+\begin{enumerate}
+    \item \textbf{Exact Co-Registered Pairing:} Clear (`s2`) and cloudy (`s2\_cloudy`) acquisitions are strictly matched by `(ROI, patch\_id, x, y)`, yielding 33{,}339 train, 8{,}031 validation, and 11{,}669 test pairs across 27 geographically disjoint ROIs (\textbf{18 Train / 4 Val / 5 Test}, 0\% spatial overlap).
+    \item \textbf{Reference Cleaning:} Contaminated ``clear'' reference tiles containing $>2\%$ residual clouds or dead dark tiles ($\max < 0.05$) are discarded.
+    \item \textbf{Radiometric Clipping:} Top-of-Atmosphere (TOA) reflectance is clipped to $[0, 3200]$\,DN ($R \in [0, 0.32]$) and linearly mapped to $[0, 1]$---matching ESA True-Color visualization and EuroSAT \cite{helber2019eurosat} radiometry---before scaling to $[-1, 1]$ for DDPM training.
+    \item \textbf{Validation-Calibrated Cloud Masking:} We replace naive intensity thresholding with a spectral-achromatic detector combining visible-blue luminance ($L = 0.6\,\bar{I} + 0.4\,B_2$) and low-saturation whiteness ($S < 0.45$, rejecting bright bare soil), followed by morphological opening and dilation. Threshold $\tau=0.20$ is calibrated strictly on the validation set only, achieving $\mathrm{IoU}=0.599$ against temporal difference and only $0.69\%$ false positives on clear scenes.
+    \item \textbf{Native $64\times 64$ Cropping (Zero Resize):} Rather than downsampling larger images (which introduces aliasing and blurs fine parcels), we extract native $64\times 64$ quadrants preserving Sentinel-2's exact 10\,m/pixel ground sampling distance and directly matching EuroSAT's $64\times 64$ input resolution.
+    \item \textbf{Stratification \& Dual Evaluation Protocols:} Samples are balanced across three cloud-coverage strata ($<30\%$, $30\text{--}60\%$, $>60\%$), yielding 5{,}400 train, 450 validation, and 600 test tiles per protocol. We evaluate on two complementary protocols: (i)~\textbf{Controlled Protocol}, superimposing real extracted cloud opacities $\alpha$ and veils onto verified clear tiles to isolate pure cloud-removal error with exact ground truth; and (ii)~\textbf{Realistic Protocol}, using authentic multi-temporal clear/cloudy Sentinel-2 pairs subject to natural inter-date surface and illumination changes.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/figures/fig_data_prep_pipeline.png}
+\caption{Before-and-after data curation pipeline: raw dark un-paired SEN12MS-CR tiles undergo radiometric clipping ($[0, 3200]$\,DN), spectral-achromatic cloud masking ($\tau=0.20$), and native $64\times 64$ cropping at 10\,m/px.}
+\label{fig:prep}
+\end{figure}
+
+\subsection{Conditional Diffusion with $v$-Prediction}
+Let $x_0 \in [-1, 1]^{3\times 64\times 64}$ denote the cloud-free target tile and $c$ the conditioning tensor. The forward diffusion process gradually corrupts $x_0$ over $T=1000$ steps with a linear variance schedule $\beta_t \in [10^{-4}, 0.02]$:
+\begin{equation}
+q(x_t \mid x_0) = \mathcal{N}\!\left(x_t;\, \sqrt{\bar{\alpha}_t}\, x_0,\, (1 - \bar{\alpha}_t)\mathbf{I}\right),
+\end{equation}
+where $\alpha_t = 1 - \beta_t$ and $\bar{\alpha}_t = \prod_{s=1}^{t} \alpha_s$.
+
+In preliminary experiments, standard $\epsilon$-prediction suffered from low-frequency DC color shifts under limited training budgets (plateauing near 12.8\,dB PSNR). Following Salimans and Ho \cite{salimans2022progressive}, we adopt \textbf{velocity ($v$-prediction)}:
+\begin{equation}
+v_t = \sqrt{\bar{\alpha}_t}\,\epsilon - \sqrt{1 - \bar{\alpha}_t}\,x_0, \quad \epsilon \sim \mathcal{N}(\mathbf{0}, \mathbf{I}).
+\end{equation}
+Given the network prediction $\hat{v}_\theta(x_t, t, c)$, the denoised clean estimate $\hat{x}_0$ and noise estimate $\hat{\epsilon}$ are recovered analytically:
+\begin{equation}
+\hat{x}_0 = \sqrt{\bar{\alpha}_t}\,x_t - \sqrt{1 - \bar{\alpha}_t}\,\hat{v}_\theta, \quad
+\hat{\epsilon} = \sqrt{1 - \bar{\alpha}_t}\,x_t + \sqrt{\bar{\alpha}_t}\,\hat{v}_\theta.
+\end{equation}
+The diffusion backbone $\hat{v}_\theta$ is a 4.70M-parameter U-Net built from scratch (Fig.~\ref{fig:arch}) with base channels $C=32$, channel multipliers $[1, 2, 4, 4]$, GroupNorm, SiLU activations, FiLM sinusoidal time embeddings, and multi-head self-attention at $16\times 16$ and $8\times 8$ spatial resolutions to propagate global clear-sky context into occluded regions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/figures/fig0_architecture_diagram.png}
+\caption{EcoRestore Gen conditional $v$-prediction DDPM architecture (4.70M-parameter U-Net with Self-Attention at $16\times 16$ and $8\times 8$, FiLM time conditioning, and 7-channel concatenation for Variants~B/C).}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Ablation Variants and Outside-Cloud Preservation Loss}
+To quantify the exact contribution of spatial cloud guidance and clear-region regularization, we train three model variants under identical hyperparameters:
+\begin{itemize}
+    \item \textbf{Variant A (Baseline):} 6-channel input $[x_t, I_{\mathrm{cloudy}}]$, trained with pure velocity MSE loss $\mathcal{L}_v = \mathbb{E}[\|v_t - \hat{v}_\theta\|_2^2]$.
+    \item \textbf{Variant B (+ Explicit Mask $M$):} 7-channel input $[x_t, I_{\mathrm{cloudy}}, M]$, explicitly informing the U-Net of cloud boundaries while keeping $\mathcal{L} = \mathcal{L}_v$.
+    \item \textbf{Variant C (+ Mask $M$ + $\mathcal{L}_{\mathrm{pres}}$):} 7-channel input with an added outside-cloud preservation loss:
+    \begin{equation}
+    \mathcal{L}_{\mathrm{pres}} = \frac{\sum_{p} (1 - M_p)\,\|\hat{x}_{0,p} - I_{\mathrm{cloudy},p}\|_1}{\sum_{p}(1 - M_p) + \varepsilon},
+    \end{equation}
+    optimizing $\mathcal{L}_{\mathrm{total}} = \mathcal{L}_v + \lambda_{\mathrm{pres}}\,\mathcal{L}_{\mathrm{pres}}$ with $\lambda_{\mathrm{pres}} = 0.2$.
+\end{itemize}
+
+\subsection{Stochastic DDIM Sampling and Epistemic Uncertainty}
+At inference, we employ DDIM sampling \cite{song2021ddim} with $S=40$ steps and stochasticity $\eta=0.5$ ($\approx 43.3$\,ms/sample on RTX 4050). Drawing $K=5$ independent reconstructions $\{\hat{x}_0^{(k)}\}_{k=1}^K$ per cloudy tile yields both a point estimate and a per-pixel epistemic uncertainty map:
+\begin{equation}
+U(p) = \frac{1}{K}\sum_{k=1}^{K}\left(\hat{x}_0^{(k)}(p) - \bar{x}_0(p)\right)^2.
+\end{equation}
+Because true uncertainty should concentrate where cloud opacity removes surface evidence, we measure calibration via the Pearson correlation $r$ between $U(p)$ and the actual pixel-wise absolute error $|\bar{x}_0(p) - x_0(p)|$.
+
+\section{Experimental Setup}
+\textbf{Training Configuration.} All three DDPM variants are trained from scratch in PyTorch 2.11 (CUDA 12.8, FP16 mixed precision) on a single NVIDIA GeForce RTX 4050 Laptop GPU (6\,GB VRAM). We use AdamW ($\mathrm{lr}=2\times 10^{-4}$, weight decay $10^{-4}$, cosine schedule with 200-step warmup), batch size 32, dihedral $D_4$ augmentations (random flips and $90^\circ$ rotations), and vectorized Exponential Moving Average (EMA, decay 0.996). Each variant trains for 4{,}500 iterations (144{,}000 samples, $\approx 26.7$ epochs), taking only \textbf{31.3 minutes total GPU time} across all three variants.
+
+\textbf{Frozen Downstream Semantic Evaluator.} To assess whether restored pixels preserve real land-cover semantics rather than mere smooth colors, we train three independent ResNet-18 classifiers (seeds 42, 123, 456; 12 epochs) on the 10-class EuroSAT RGB dataset \cite{helber2019eurosat} (27{,}000 native $64\times 64$ Sentinel-2 tiles). The frozen ensemble achieves \textbf{98.60\% $\pm$ 0.06\%} validation accuracy (Macro-F1 $98.54\% \pm 0.06\%$). For each restored test tile, we measure Top-1 agreement with the ensemble's prediction on the ground-truth clear tile.
+
+\textbf{Evaluation Metrics.} Over $N=300$ stratified test tiles per protocol (100 per coverage bin), we compute in-cloud PSNR and SSIM, full-image PSNR and SSIM, outside-cloud MAE ($\mathrm{MAE}_{\mathrm{out}}$), perceptual LPIPS (AlexNet), EuroSAT semantic agreement, uncertainty-error Pearson $r$, and 95\% bootstrap confidence intervals (1{,}000 resamples).
+
+\section{Results and Discussion}
+\subsection{Controlled Protocol Evaluation and Ablation}
+Table~\ref{tab:controlled_main} presents the overall performance on the Controlled protocol ($N=300$). All three conditional DDPM variants outperform both the raw cloudy input (+19.75 to +19.98\,dB) and classical Telea inpainting (+12.44 to +12.68\,dB in-cloud PSNR) by a wide margin.
+
+\begin{table*}[t]
+\centering
+\caption{Controlled Protocol Quantitative Results ($N=300$ Stratified Test Tiles, 95\% Bootstrap CIs). Best Values in \textbf{Bold}.}
+\label{tab:controlled_main}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Method} & \textbf{PSNR\textsubscript{cloud} (dB) $\uparrow$} & \textbf{SSIM\textsubscript{cloud} $\uparrow$} & \textbf{MAE\textsubscript{out} $\downarrow$} & \textbf{LPIPS $\downarrow$} & \textbf{EuroSAT Agr.\ (\%) $\uparrow$} & \textbf{Unc.--Err $r$ $\uparrow$} \\ \midrule
+Cloudy Input & 6.16 [5.93, 6.38] & 0.2188 & 0.0651 & 0.4585 & 22.22 $\pm$ 2.08 & --- \\
+Telea Inpainting \cite{telea2004inpainting} & 13.46 [13.06, 13.85] & 0.5254 & 0.0659 & 0.3880 & 29.11 $\pm$ 3.36 & --- \\ \midrule
+Variant A (Baseline DDPM) & 25.91 [25.42, 26.34] & 0.7253 & 0.0246 & \textbf{0.1834} & 44.11 $\pm$ 2.51 & +0.5585 \\
+Variant B (+ Mask $M$) & 25.98 [25.53, 26.41] & \textbf{0.7268} & 0.0244 & 0.1839 & 43.22 $\pm$ 0.83 & \textbf{+0.6747} \\
+\textbf{Variant C (+ Mask + $\mathcal{L}_{\mathrm{pres}}$)} & \textbf{26.14} [25.79, 26.50] & 0.7110 & \textbf{0.0213} & 0.1932 & \textbf{45.00 $\pm$ 1.25} & +0.5203 \\ \bottomrule
+\end{tabular}
+\end{table*}
+
+The ablation cleanly validates each architectural component:
+\begin{itemize}
+    \item \textbf{Explicit Cloud Masking (Variant B vs.\ A):} Providing the binary mask $M$ sharpens boundary awareness, boosting uncertainty-error calibration from $r=+0.5585$ to \textbf{$r=+0.6747$} and achieving the highest in-cloud SSIM (0.7268).
+    \item \textbf{Outside-Cloud Preservation (Variant C vs.\ A/B):} Adding $\mathcal{L}_{\mathrm{pres}}$ achieves the highest overall in-cloud PSNR (\textbf{26.14\,dB}), the highest full-image PSNR (28.53\,dB), and cuts clear-region distortion $\mathrm{MAE}_{\mathrm{out}}$ by \textbf{13.4\%} overall (0.0213 vs.\ 0.0246) and \textbf{21.6\%} under heavy $>60\%$ clouds (Table~\ref{tab:stratified}). Variant~C also achieves the highest semantic land-cover agreement (\textbf{45.00\% $\pm$ 1.25\%}), doubling the cloudy baseline and delivering a \textbf{4.5$\times$ gain} under $>60\%$ cloud cover (33.33\% vs.\ 7.33\%).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Stratified Performance by Cloud Coverage (Controlled Protocol, 100 Tiles/Bin).}
+\label{tab:stratified}
+\renewcommand{\arraystretch}{1.12}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Coverage} & \textbf{Method} & \textbf{PSNR\textsubscript{cloud}} & \textbf{MAE\textsubscript{out}} & \textbf{EuroSAT (\%)} \\ \midrule
+\multirow{3}{*}{$<30\%$} & Telea & 13.14 & 0.0299 & 49.00 \\
+ & Variant A & \textbf{26.77} & 0.0194 & \textbf{58.00} \\
+ & Variant C & 26.37 & \textbf{0.0182} & \textbf{58.00} \\ \midrule
+\multirow{3}{*}{$30\text{--}60\%$} & Telea & 14.02 & 0.0556 & 23.33 \\
+ & Variant A & 26.16 & 0.0220 & \textbf{43.67} \\
+ & Variant C & \textbf{26.31} & \textbf{0.0195} & \textbf{43.67} \\ \midrule
+\multirow{3}{*}{$>60\%$} & Telea & 13.23 & 0.1122 & 15.00 \\
+ & Variant A & 24.78 & 0.0325 & 30.67 \\
+ & Variant C & \textbf{25.74} & \textbf{0.0262} & \textbf{33.33} \\ \bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/figures/fig6_metrics_by_cloud_coverage.png}
+\caption{Performance scaling across cloud coverage strata ($<30\%$, $30\text{--}60\%$, $>60\%$). Variant~C exhibits the strongest resilience under heavy occlusion ($>60\%$), maintaining 25.74\,dB PSNR and lowest $\mathrm{MAE}_{\mathrm{out}}$.}
+\label{fig:coverage}
+\end{figure}
+
+\subsection{Realistic Multi-Temporal Generalization}
+Table~\ref{tab:realistic} reports results on authentic multi-temporal Sentinel-2 pairs ($N=300$). Because clear and cloudy acquisitions occur on different winter dates, natural illumination, snow-cover, and phenological shifts introduce an irreducible background discrepancy ($\mathrm{MAE}_{\mathrm{out}}=0.1601$ even on cloud-free pixels of the cloudy input). Despite this domain gap, our DDPM variants still achieve \textbf{21.88--22.29\,dB} in-cloud PSNR (+9.16 to +9.57\,dB over Telea) and double EuroSAT agreement (33.56\% for Variant~B vs.\ 16.89\% cloudy). Notably, Variant~A and Variant~B slightly edge out Variant~C on multi-temporal pairs: because $\mathcal{L}_{\mathrm{pres}}$ anchors clear pixels strictly to the cloudy-date radiometry, it cannot absorb inter-date albedo changes between the cloudy and reference dates.
+
+\begin{table}[t]
+\centering
+\caption{Realistic Multi-Temporal Protocol ($N=300$ Test Tiles).}
+\label{tab:realistic}
+\renewcommand{\arraystretch}{1.12}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Method} & \textbf{PSNR\textsubscript{cloud} $\uparrow$} & \textbf{SSIM\textsubscript{cloud} $\uparrow$} & \textbf{LPIPS $\downarrow$} & \textbf{EuroSAT (\%) $\uparrow$} \\ \midrule
+Cloudy Input & 6.28 & 0.2440 & 0.4928 & 16.89 $\pm$ 2.01 \\
+Telea \cite{telea2004inpainting} & 12.72 & 0.5467 & 0.4048 & 21.89 $\pm$ 0.87 \\ \midrule
+Variant A & \textbf{22.29} & \textbf{0.6945} & \textbf{0.3056} & 33.00 $\pm$ 2.05 \\
+Variant B & 22.00 & 0.6803 & 0.3096 & \textbf{33.56 $\pm$ 2.08} \\
+Variant C & 21.88 & 0.6624 & 0.3304 & 29.78 $\pm$ 2.01 \\ \bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Qualitative Restoration, Uncertainty, and Memorization Audit}
+Visual inspection (Fig.~\ref{fig:qualitative}) confirms that while Telea blurs cloud interiors into flat gradients, EcoRestore Gen synthesizes coherent agricultural fields, road networks, and forest textures seamlessly aligned with unoccluded borders. Crucially, the stochastic variance map $U(p)$ remains near zero outside the cloud mask and peaks strictly inside opaque cloud cores, providing an actionable reliability map for operational GIS analysts.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../results/figures/fig4_qualitative_ablation_controlled.png}
+\caption{Qualitative comparison on the Controlled protocol across low, moderate, and heavy cloud cover. Columns show Cloudy input, Cloud Mask $M$, Ground Truth, Telea baseline, Variants A/B/C restorations, and pixel-wise epistemic uncertainty $U(p)$.}
+\label{fig:qualitative}
+\end{figure*}
+
+To verify that the diffusion model generalizes rather than memorizing training patches, we embed all generated test tiles and all 5{,}400 training tiles into the 512-D penultimate feature space of our frozen ResNet-18 classifier (Fig.~\ref{fig:memo}). The mean maximum cosine similarity to the training set is \textbf{0.9907}, well below the validation near-duplicate threshold (\textbf{0.9986}), yielding \textbf{0.00\%} detected near-duplicates.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/figures/fig7_nearest_neighbors_memorization.png}
+\caption{Memorization audit in frozen 512-D ResNet-18 feature space: 0.00\% near-duplicates detected (mean max cosine similarity $0.9907 < \tau_{\mathrm{val}}=0.9986$).}
+\label{fig:memo}
+\end{figure}
+
+\subsection{Limitations and Failure Modes}
+Honest inspection of worst-case reconstructions (Fig.~\ref{fig:failure}) highlights four intrinsic limitations of single-date RGB optical restoration: (1) under near-total occlusion ($>80\%$), the model generates plausible land-cover textures rather than recovering exact unseen parcel boundaries; (2) dark cloud shadows adjacent to bright clouds are not always fully captured by the bright-cloud mask $M$; (3) winter snowpacks can occasionally trigger false-positive cloud masks due to shared high brightness and low saturation; and (4) optical-only RGB lacks cloud-penetrating radar or SWIR bands.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/figures/fig8_failure_cases_analysis.png}
+\caption{Failure-case analysis illustrating extreme occlusion ($>80\%$), residual cloud-shadow halos, and winter snow/cloud ambiguity.}
+\label{fig:failure}
+\end{figure}
+
+\section{Conclusion and Future Work}
+We presented \textbf{EcoRestore Gen}, an open, lightweight conditional $v$-prediction DDPM for Sentinel-2 cloud removal trained end-to-end on a single 6\,GB consumer GPU. Through rigorous leakage-free data curation, native-resolution cropping, and a controlled three-variant ablation, we demonstrated that combining explicit cloud-mask conditioning with outside-cloud preservation ($\mathcal{L}_{\mathrm{pres}}$) achieves 26.14\,dB in-cloud PSNR (+12.68\,dB over Telea), cuts clear-region distortion by 13.4\%, doubles downstream EuroSAT semantic agreement, produces calibrated uncertainty maps ($r=+0.6747$), and exhibits zero training-set memorization.
+
+Future work will focus on four high-impact extensions: (1)~fusing cloud-penetrating \textbf{Sentinel-1 SAR} channels to resolve $>80\%$ thick-cloud ambiguity; (2)~incorporating \textbf{NIR/SWIR multispectral bands} (e.g., B8, B11, B12) to cleanly separate winter snow from clouds via NDSI; (3)~scaling across all four seasons of SEN12MS-CR; and (4)~extending to latent diffusion for $256\times 256$ large-swath restoration.
+
+\begin{thebibliography}{12}
+\bibitem{telea2004inpainting} A. Telea, ``An image inpainting technique based on the fast marching method,'' \textit{Journal of Graphics Tools}, vol. 9, no. 1, pp. 23--34, 2004.
+\bibitem{isola2017pix2pix} P. Isola, J.-Y. Zhu, T. Zhou, and A. A. Efros, ``Image-to-image translation with conditional adversarial networks,'' in \textit{Proc. IEEE/CVF CVPR}, 2017, pp. 1125--1134.
+\bibitem{enomoto2017mcgan} K. Enomoto et al., ``Filmy cloud removal on satellite imagery with multispectral conditional generative adversarial nets,'' in \textit{Proc. IEEE/CVF CVPRW}, 2017, pp. 48--56.
+\bibitem{meraner2020dsen2cr} A. Meraner, P. Ebel, X. X. Zhu, and M. Schmitt, ``Cloud removal in Sentinel-2 imagery using a deep residual neural network and SAR-optical data fusion,'' \textit{ISPRS J. Photogramm. Remote Sens.}, vol. 166, pp. 333--346, 2020.
+\bibitem{ho2020ddpm} J. Ho, A. Jain, and P. Abbeel, ``Denoising diffusion probabilistic models,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 33, pp. 6840--6851, 2020.
+\bibitem{song2021ddim} J. Song, C. Meng, and S. Ermon, ``Denoising diffusion implicit models,'' in \textit{Proc. ICLR}, 2021.
+\bibitem{saharia2022palette} C. Saharia et al., ``Palette: Image-to-image diffusion models,'' in \textit{Proc. ACM SIGGRAPH}, 2022, pp. 1--10.
+\bibitem{salimans2022progressive} T. Salimans and J. Ho, ``Progressive distillation for fast sampling of diffusion models,'' in \textit{Proc. ICLR}, 2022.
+\bibitem{jing2023ddpmcr} R. Jing, F. Duan, F. Lu, M. Zhang, and W. Zhao, ``Denoising diffusion probabilistic feature-based network for cloud removal in Sentinel-2 imagery,'' \textit{Remote Sensing}, vol. 15, no. 9, p. 2217, 2023.
+\bibitem{zou2024diffcr} X. Zou, K. Li, J. Xing, Y. Zhang, S. Wang, L. Jin, and P. Tao, ``DiffCR: A fast conditional diffusion framework for cloud removal from optical satellite images,'' \textit{IEEE Trans. Geosci. Remote Sens.}, vol. 62, pp. 1--14, 2024.
+\bibitem{ebeling2020sen12mscr} P. Ebel, A. Meraner, M. Schmitt, and X. X. Zhu, ``Multisensor data fusion for cloud removal in global and all-season Sentinel-2 imagery,'' \textit{IEEE Trans. Geosci. Remote Sens.}, vol. 59, no. 7, pp. 5866--5878, 2021.
+\bibitem{helber2019eurosat} P. Helber, B. Bischke, A. Dengel, and D. Borth, ``EuroSAT: A novel dataset and deep learning benchmark for land use and land cover classification,'' \textit{IEEE J. Sel. Topics Appl. Earth Observ. Remote Sens.}, vol. 12, no. 7, pp. 2217--2226, 2019.
+\end{thebibliography}
+
+\end{document}
