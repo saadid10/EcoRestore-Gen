@@ -421,6 +421,76 @@ class GaussianDiffusion:
 
         return img.clamp(-1.0, 1.0)
 
+    def repaint_sample_loop(
+        self,
+        shape: tuple,
+        cloud_mask: torch.Tensor,
+        cloudy_image: torch.Tensor,
+        ddim_steps: int = 40,
+        eta: float = 0.5,
+        jump_n_sample: int = 2,
+    ) -> torch.Tensor:
+        """
+        Halo-Aware RePaint Conditional DDIM Sampling (adapted from Lugmayr et al., CVPR 2022
+        for optical satellite cloud halos).
+        Standard RePaint fails on real satellite clouds because translucent cirrus fringes
+        outside the binary mask M contaminate x_t with white haze. Halo-Aware RePaint:
+          1. Dilates the cloud zone by a 4-px cirrus buffer and filters bright residual haze,
+             defining a soft feathered haze-free clear core `core_known`.
+          2. Injects consistent forward-noised `core_known` observations with U-turn resampling
+             harmonization jumps in the final 40% of the reverse trajectory.
+          3. Preserves verified clear-core pixels while letting DDPM Variant C dehaze cirrus fringes
+             and reconstruct opaque cloud interiors seamlessly.
+        """
+        device = self.device
+        img = torch.randn(shape, device=device)
+        noise_fixed = torch.randn(shape, device=device)
+
+        # 4-px halo dilation + bright-haze filter (cloudy_image in [-1, 1]; 0.04 == 0.52 in [0, 1])
+        m_dil = F.max_pool2d((cloud_mask > 0.5).float(), kernel_size=9, stride=1, padding=4)
+        haze_free = (cloudy_image.amax(dim=1, keepdim=True) < 0.04).float()
+        core_known = F.avg_pool2d((1.0 - m_dil) * haze_free, kernel_size=3, stride=1, padding=1)
+
+        ddim_timesteps = np.linspace(0, self.num_timesteps - 1, ddim_steps, dtype=int)[::-1].tolist()
+        ddim_timesteps_prev = ddim_timesteps[1:] + [-1]
+
+        for step_idx, (t, t_prev) in enumerate(zip(ddim_timesteps, ddim_timesteps_prev)):
+            n_jumps = jump_n_sample if (step_idx >= int(ddim_steps * 0.6) and t_prev >= 0) else 1
+
+            for j in range(n_jumps):
+                t_tensor = torch.full((shape[0],), t, device=device, dtype=torch.long)
+                v_pred = self.model(img, t_tensor, cloud_mask, cloudy_image)
+                if self.model.config.learn_sigma:
+                    v_pred = v_pred[:, :self.model.config.out_channels]
+
+                alpha_t = self.alphas_cumprod[t]
+                alpha_prev = self.alphas_cumprod[t_prev] if t_prev >= 0 else torch.tensor(1.0, device=device)
+
+                pred_x0, _ = self.predict_x0_and_eps(img, t_tensor, v_pred)
+                pred_x0 = pred_x0.clamp(-1.0, 1.0)
+                pred_eps = (img - torch.sqrt(alpha_t) * pred_x0) / torch.sqrt(torch.clamp(1.0 - alpha_t, min=1e-8))
+
+                if t_prev >= 0:
+                    sigma = eta * torch.sqrt(
+                        torch.clamp((1.0 - alpha_prev) / (1.0 - alpha_t) * (1.0 - alpha_t / alpha_prev), min=0.0)
+                    )
+                    dir_xt = torch.sqrt(torch.clamp(1.0 - alpha_prev - sigma ** 2, min=0.0)) * pred_eps
+                    noise = torch.randn_like(img) if (eta > 0 and t > 0) else torch.zeros_like(img)
+                    x_prev_unknown = torch.sqrt(alpha_prev) * pred_x0 + dir_xt + sigma * noise
+
+                    t_prev_tensor = torch.full((shape[0],), t_prev, device=device, dtype=torch.long)
+                    x_prev_known = self.q_sample(cloudy_image, t_prev_tensor, noise=noise_fixed)
+
+                    img = core_known * x_prev_known + (1.0 - core_known) * x_prev_unknown
+
+                    if j < n_jumps - 1:
+                        alpha_step = torch.clamp(alpha_t / alpha_prev, min=1e-6, max=1.0)
+                        img = torch.sqrt(alpha_step) * img + torch.sqrt(1.0 - alpha_step) * torch.randn_like(img)
+                else:
+                    img = core_known * cloudy_image + (1.0 - core_known) * pred_x0
+
+        return img.clamp(-1.0, 1.0)
+
     def training_losses(
         self,
         x_start: torch.Tensor,

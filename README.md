@@ -39,6 +39,23 @@ Implémentation complète et reproductible de la **Fiche 08 — EcoRestore Gen**
 | **Variante B (+ Masque $M$)** | `22,00` | `[21,45 ; 22,50]` | `0,6803` | `0,0790` | `0,3096` | **`33,56 % ± 2,08 %`** |
 | **Variante C (+ Masque + $\mathcal{L}_{\text{pres}}$)** | `21,88` | `[21,45 ; 22,27]` | `0,6624` | `0,0770` | `0,3304` | `29,78 % ± 2,01 %` |
 
+### 3. Contributions Avancées : Benchmark Multi-Familles Génératives, Halo-Aware RePaint & Extension `256×256`
+
+Afin de comparer rigoureusement les grandes familles de l'*IA Générative Visuelle* sous le **même budget exact** (`4 500` pas × batch `32`, mêmes entrées `[cloudy, mask]`, même sélection sur validation), nous avons entraîné depuis zéro un **U-Net déterministe (`UNet-L1`, `4,34 M`)** et un **GAN conditionnel `Pix2Pix` (`U-Net 4,34 M` + `Spectral PatchGAN 1,26 M`)**, et conçu **Halo-Aware RePaint** (adaptation physique de RePaint CVPR 2022 excluant le halo translucide de cirrus de 4 px autour du masque binaire $M$) :
+
+| Famille Générative | Méthode | PSNR Nuages (dB) ↑ | MAE Hors Masque ↓ | LPIPS ↓ | **FID-512** ↓ | **Accord EuroSAT** ↑ | Incertitude |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| *Entrée dégradée* | **Nuageux** | `6,16` | `0,0651` | `0,4585` | `0,525` | `22,11 %` | Non |
+| *PDE Classique* | **Telea (2004)** | `13,46` | `0,0659` | `0,3880` | `0,389` | `29,11 %` | Non |
+| *CNN Déterministe* | **UNet-L1 (`4,34 M`)** | **`27,85`** *(flou)* | `0,0255` | `0,2808` | `0,225` | `34,44 %` | Non |
+| *GAN Conditionnel* | **Pix2Pix cGAN (`PatchGAN`)** | `25,64` | `0,0277` | `0,2188` | `0,151` | `42,89 %` | Non |
+| *Diffusion ($v$-pred)* | **DDPM Variante C (`4,70 M`)** | `26,20` | `0,0211` | **`0,1922`** | `0,116` | `44,00 %` | **Oui ($K=5$)** |
+| *Diffusion Harmonisée* | **DDPM + Halo-Aware RePaint ★** | **`26,75`** | **`0,0174`** (`-37 %` vs GAN) | `0,2063` | **`0,069`** (`3,3×` < UNet) | **`48,22 %`** | **Oui ($K=5$)** |
+
+* **Compromis Perception–Distorsion (Blau & Michaeli, CVPR 2018) :** `UNet-L1` maximise le PSNR pixel en moyennant les textures (flou sévère : mauvais `LPIPS = 0,2808`, mauvais `FID-512 = 0,225`, faible accord sémantique `34,44 %`). `Pix2Pix cGAN` améliore la netteté (`FID-512 = 0,151`, EuroSAT `42,89 %`) mais dégrade la fidélité radiométrique hors nuages (`MAE_out = 0,0277`). **DDPM + Halo-Aware RePaint** domine sur la qualité distributionnelle (**`FID-512 = 0,069`**), la préservation hors nuages (**`MAE_out = 0,0174`**) et la reconnaissance sémantique aval (**`48,22 %`**), tout en fournissant une carte d'incertitude calibrée.
+* **Extension Multi-Échelle `256×256` (`2,56 km × 2,56 km`) :** Restauration sans couture de scènes Sentinel-2 larges par fenêtres glissantes `64×64` pondérées par fenêtre de Hann 2D (`scripts/large_scene_stitching.py`, `MAE_out = 0,0055`, `fig10_repaint_and_256x256_scene.png`).
+* **Application Web Interactive (`EcoRestore Studio`) :** Lancer `LANCER_ECORESTORE_STUDIO.bat` (ou `python app/ecorestore_studio.py` sur `http://127.0.0.1:7860`) pour dessiner des nuages personnalisés au pinceau sur une image satellite et comparer en direct sur GPU (`1,27 s`) `Telea` vs `UNet-L1` vs `Pix2Pix cGAN` vs `Halo-Aware RePaint` + carte d'incertitude + Top-3 EuroSAT.
+
 ---
 
 ## Structure du Dépôt

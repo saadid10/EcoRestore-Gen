@@ -182,6 +182,20 @@ L'audit des plus proches voisins dans l'espace latent `512-D` du ResNet-18 gelé
   - Entraînement DDPM Variante B (`4 500 pas`, `batch = 32`) : `9,18 min`
   - Entraînement DDPM Variante C (`4 500 pas`, `batch = 32`) : `8,51 min`
   - Évaluation complète DDIM-40 ($K = 5$ tirages × `600` tuiles de test) : `3,9 min` (`43,3 ms` par échantillon).
+  - Entraînement des baselines génératives multi-familles (`UNet-L1` : `6,93 min` ; `Pix2Pix cGAN + PatchGAN` : `10,38 min`) et benchmark multi-familles + stitching `256×256` : `3,1 min`.
+
+---
+
+## 8. Extensions Avancées : Benchmark Multi-Familles, Halo-Aware RePaint, Scènes `256×256` et Studio Interactif
+
+1. **Comparaison Multi-Familles Équitable ($N = 300$, même budget `4 500` pas) :**
+   - **UNet-L1 (`4,34 M`)** illustre parfaitement le phénomène de *régression vers la moyenne* : PSNR élevé (`27,85 dB`) dû au lissage flou, mais forte dégradation perceptuelle (`LPIPS = 0,2808`, `FID-512 = 0,225`) et chute sémantique EuroSAT (`34,44 %`).
+   - **Pix2Pix cGAN (`U-Net 4,34 M` + `Spectral PatchGAN 1,26 M`)** génère des hautes fréquences plus réalistes (`LPIPS = 0,2188`, `FID-512 = 0,151`, EuroSAT `42,89 %`), mais introduit davantage d'artefacts radiométriques (`PSNR = 25,64 dB`, `MAE_out = 0,0277`) et ne fournit aucune mesure d'incertitude.
+   - **Halo-Aware RePaint (Contribution originale sur DDPM Variante C) :** L'application naïve de RePaint (Lugmayr et al., CVPR 2022) sur un masque binaire satellitaire $M$ échoue (`19,87 dB`) car le halo translucide de cirrus entourant le nuage ($1 - M$) réinjecte un voile blanc dans $x_t$. En dilatant une zone tampon de `4 px` filtrée des pixels voilés pour ne verrouiller que le cœur clair vérifié (`core_known`) avec sauts d'harmonisation U-turn, **Halo-Aware RePaint** atteint **`26,75 dB` PSNR**, réduit l'erreur hors masque à **`0,0174`**, abaisse la distance de Fréchet **`FID-512` à `0,069`** (`2,2×` meilleur que Pix2Pix, `3,3×` meilleur que UNet-L1) et porte l'accord sémantique **EuroSAT à `48,22 %`** (`results/figures/fig9_cross_family_benchmark.png`).
+2. **Restauration Multi-Échelle `256×256` (`2,56 km × 2,56 km`) sans Réentraînement :**
+   - Découpage glissant à recouvrement (`64×64`, pas `32 px`) pondéré par fenêtre cosinus de Hann 2D, éliminant tout effet de bord (`MAE_out = 0,0055`, `PSNR = 23,69 dB` sous `67,1 %` de couverture nuageuse en `8,5 s`, `results/figures/fig10_repaint_and_256x256_scene.png`).
+3. **Démonstrateur Web Interactif Temps Réel (`app/ecorestore_studio.py`) :**
+   - Interface web GPU permettant de peindre des nuages personnalisés à la souris sur n'importe quelle tuile Sentinel-2 et de comparer simultanément en `1,27 s` `Telea`, `UNet-L1`, `Pix2Pix cGAN` et `Halo-Aware RePaint` avec carte d'incertitude et probabilités Top-3 EuroSAT.
 
 ---
 
