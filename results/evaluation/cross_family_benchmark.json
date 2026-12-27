@@ -478,5 +478,158 @@
     "uncertainty_error_pearson_r": 0.6523,
     "fid_resnet512": 0.0512,
     "inference_ms_per_sample": 59.8
+  },
+  "resnet34_tl": {
+    "count": 300,
+    "psnr_cloud_mean": 28.9376,
+    "psnr_cloud_std": 4.4566,
+    "psnr_cloud_ci95": [
+      28.4112,
+      29.4139
+    ],
+    "ssim_cloud_mean": 0.7662,
+    "ssim_cloud_std": 0.1111,
+    "ssim_cloud_ci95": [
+      0.7533,
+      0.7787
+    ],
+    "psnr_full_mean": 31.7858,
+    "psnr_full_std": 4.8941,
+    "psnr_full_ci95": [
+      31.203,
+      32.3194
+    ],
+    "ssim_full_mean": 0.8588,
+    "ssim_full_std": 0.0947,
+    "ssim_full_ci95": [
+      0.848,
+      0.8696
+    ],
+    "mae_outside_mean": 0.0134,
+    "mae_outside_std": 0.0113,
+    "mae_outside_ci95": [
+      0.0123,
+      0.0147
+    ],
+    "lpips_mean": 0.1174,
+    "lpips_std": 0.093,
+    "lpips_ci95": [
+      0.1075,
+      0.1276
+    ],
+    "uncertainty_mean": null,
+    "uncertainty_std": null,
+    "uncertainty_ci95": null,
+    "diversity_mean": null,
+    "diversity_std": null,
+    "diversity_ci95": null,
+    "eurosat_agreement_mean": 57.0,
+    "eurosat_agreement_seed_std": 0.27,
+    "eurosat_agreement_per_seed": [
+      57.33,
+      57.0,
+      56.67
+    ],
+    "eurosat_agreement_ci95": [
+      51.89,
+      61.22
+    ],
+    "fid_resnet512": 0.0572,
+    "inference_ms_per_sample": 2.02,
+    "vegetation": {
+      "ngrdi_mae": 0.057,
+      "exg_mae": 0.031,
+      "ngrdi_r2": 0.8438
+    }
+  },
+  "hybrid_tl_ddpm": {
+    "count": 300,
+    "psnr_cloud_mean": 28.7363,
+    "psnr_cloud_std": 4.323,
+    "psnr_cloud_ci95": [
+      28.253,
+      29.2148
+    ],
+    "ssim_cloud_mean": 0.768,
+    "ssim_cloud_std": 0.1101,
+    "ssim_cloud_ci95": [
+      0.7559,
+      0.7802
+    ],
+    "psnr_full_mean": 30.8579,
+    "psnr_full_std": 4.8668,
+    "psnr_full_ci95": [
+      30.3276,
+      31.4024
+    ],
+    "ssim_full_mean": 0.8367,
+    "ssim_full_std": 0.0964,
+    "ssim_full_ci95": [
+      0.8251,
+      0.8476
+    ],
+    "mae_outside_mean": 0.0137,
+    "mae_outside_std": 0.0113,
+    "mae_outside_ci95": [
+      0.0125,
+      0.0151
+    ],
+    "lpips_mean": 0.1503,
+    "lpips_std": 0.091,
+    "lpips_ci95": [
+      0.1401,
+      0.1608
+    ],
+    "uncertainty_mean": null,
+    "uncertainty_std": null,
+    "uncertainty_ci95": null,
+    "diversity_mean": null,
+    "diversity_std": null,
+    "diversity_ci95": null,
+    "eurosat_agreement_mean": 52.78,
+    "eurosat_agreement_seed_std": 1.77,
+    "eurosat_agreement_per_seed": [
+      55.0,
+      52.67,
+      50.67
+    ],
+    "eurosat_agreement_ci95": [
+      47.89,
+      57.11
+    ],
+    "fid_resnet512": 0.0522,
+    "inference_ms_per_sample": 61.82,
+    "vegetation": {
+      "ngrdi_mae": 0.0615,
+      "exg_mae": 0.0324,
+      "ngrdi_r2": 0.8507
+    }
+  },
+  "vegetation_ngrdi_summary": {
+    "cloudy": {
+      "ngrdi_mae": 0.127,
+      "exg_mae": 0.0721,
+      "ngrdi_r2": 0.2523
+    },
+    "telea": {
+      "ngrdi_mae": 0.1144,
+      "exg_mae": 0.0667,
+      "ngrdi_r2": 0.469
+    },
+    "ddpm_D_finetuned_repaint": {
+      "ngrdi_mae": 0.0695,
+      "exg_mae": 0.038,
+      "ngrdi_r2": 0.8239
+    },
+    "resnet34_tl": {
+      "ngrdi_mae": 0.057,
+      "exg_mae": 0.031,
+      "ngrdi_r2": 0.8438
+    },
+    "hybrid_tl_ddpm": {
+      "ngrdi_mae": 0.0615,
+      "exg_mae": 0.0324,
+      "ngrdi_r2": 0.8507
+    }
   }
 }

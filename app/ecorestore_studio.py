@@ -47,6 +47,7 @@ from evaluation.evaluate import (
     telea_inpaint_batch,
 )
 from models.baselines import ConditionalGeneratorUNet
+from models.pretrained_unet import PretrainedResNet34UNet
 from training.train_eurosat import EUROSAT_CLASSES
 
 app = Flask(__name__)
@@ -115,6 +116,13 @@ def init_models():
         gan.load_state_dict(torch.load(gan_path, map_location=device, weights_only=False)["model_state"])
         gan.eval()
         STATE["pix2pix"] = gan
+
+    tl_path = REPO / "checkpoints" / "resnet34_tl_best.pth"
+    if tl_path.exists():
+        tl = PretrainedResNet34UNet(pretrained=False).to(device)
+        tl.load_state_dict(torch.load(tl_path, map_location=device, weights_only=False)["model_state"])
+        tl.eval()
+        STATE["resnet34_tl"] = tl
 
     clfs = load_eurosat_classifiers(
         [str(REPO / "checkpoints" / f"eurosat_seed{s}.pth") for s in [42, 123, 456]], device
@@ -217,7 +225,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <input type="range" id="brushSize" min="4" max="24" value="10" oninput="document.getElementById('bVal').innerText=this.value">
     </div>
     <button class="btn" onclick="resetRealCloud()">☁️ Nuage Réel</button>
-    <button class="btn" onclick="clearForCustomBrush()">🖌️ Scène Claire (Dessiner Nuage)</button>
+    <button class="btn" onclick="clearForCustomBrush()">🖌️ Scène Claire (Dessiner)</button>
+    <label class="btn" style="display:inline-flex;align-items:center;gap:6px;">
+      📤 Importer Image (PNG/JPG)
+      <input type="file" id="uploadInput" accept="image/*" style="display:none;" onchange="handleUpload(this)">
+    </label>
     <button class="btn btn-run" id="runBtn" onclick="runComparison()">🚀 Restaurer &amp; Comparer (Live GPU)</button>
     <span class="status" id="statusTxt">Prêt</span>
   </div>
@@ -258,6 +270,7 @@ const maskCtx = maskCanvas.getContext('2d');
 
 let currentTile = null;
 let customMode = false;
+let uploadedB64 = null;
 let painting = false;
 let maskGrid = new Uint8Array(64 * 64);
 
@@ -319,6 +332,7 @@ function drawB64OnBg(b64) {
 function resetRealCloud() {
   if (!currentTile) return;
   customMode = false;
+  uploadedB64 = null;
   drawB64OnBg(currentTile.cloudy_raw_b64);
   for (let i = 0; i < 4096; i++) maskGrid[i] = currentTile.mask_flat[i];
   renderMaskOverlay();
@@ -327,11 +341,30 @@ function resetRealCloud() {
 function clearForCustomBrush() {
   if (!currentTile) return;
   customMode = true;
+  uploadedB64 = null;
   drawB64OnBg(currentTile.clear_raw_b64);
   maskGrid.fill(0);
-  // Pre-seed a small central cloud hint? Leave clean so user draws freely!
   renderMaskOverlay();
   document.getElementById('statusTxt').innerText = 'Dessinez un nuage avec la souris puis cliquez Restaurer !';
+}
+
+function handleUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const im = new Image();
+    im.onload = () => {
+      bgCtx.drawImage(im, 0, 0, 64, 64);
+      uploadedB64 = bgCanvas.toDataURL('image/png');
+      customMode = true;
+      maskGrid.fill(0);
+      renderMaskOverlay();
+      document.getElementById('statusTxt').innerText = 'Image importée ! Dessinez un nuage à la souris puis cliquez Restaurer.';
+    };
+    im.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
 }
 
 function renderBars(title, items, color) {
@@ -352,7 +385,7 @@ async function runComparison() {
   const resp = await fetch('/api/restore', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({ idx: parseInt(idx), custom_mode: customMode, mask_flat: Array.from(maskGrid) })
+    body: JSON.stringify({ idx: parseInt(idx), custom_mode: customMode, uploaded_b64: uploadedB64, mask_flat: Array.from(maskGrid) })
   });
   const data = await resp.json();
   btn.disabled = false;
@@ -423,7 +456,13 @@ def api_restore():
 
     ds = STATE["dataset"]
     device = STATE["device"]
-    clear_01 = ds.clear[idx].transpose(2, 0, 1).astype(np.float32)
+    uploaded_b64 = req.get("uploaded_b64")
+    if uploaded_b64 and "," in uploaded_b64:
+        raw_bytes = base64.b64decode(uploaded_b64.split(",", 1)[1])
+        pil_up = Image.open(io.BytesIO(raw_bytes)).convert("RGB").resize((64, 64), Image.BILINEAR)
+        clear_01 = (np.asarray(pil_up, dtype=np.float32) / 255.0).transpose(2, 0, 1)
+    else:
+        clear_01 = ds.clear[idx].transpose(2, 0, 1).astype(np.float32)
 
     if custom_mode:
         # Synthesize realistic soft cloud opacity from user brush on clear ground
@@ -506,12 +545,25 @@ def api_restore():
     rep_mean = rep_draws.mean(axis=0)
     rep_unc = rep_draws.var(axis=0).mean(axis=0)
 
-    cards.append({
-        "title": STATE.get("ddpm_label", "Halo-RePaint ★"),
-        "img": np01_to_b64_png(rep_mean),
-        "metrics_html": fmt_m(rep_mean, f"{dt_rep:.0f} ms (K=5) · Fine-Tuné"),
-        "highlight": True,
-    })
+    best_out = rep_mean
+    if "resnet34_tl" in STATE:
+        with torch.no_grad(), torch.amp.autocast("cuda", enabled=(device.type == "cuda")):
+            tl_01 = ((STATE["resnet34_tl"](y_t, m_t).float() + 1.0) / 2.0).clamp(0, 1)[0].cpu().numpy()
+        hybrid_01 = np.clip(0.50 * tl_01 + 0.50 * rep_mean, 0.0, 1.0).astype(np.float32)
+        best_out = hybrid_01
+        cards.append({
+            "title": "Hybrid TL + DDPM ★",
+            "img": np01_to_b64_png(hybrid_01),
+            "metrics_html": fmt_m(hybrid_01, f"{dt_rep:.0f} ms · ResNet34-TL + RePaint"),
+            "highlight": True,
+        })
+    else:
+        cards.append({
+            "title": STATE.get("ddpm_label", "Halo-RePaint ★"),
+            "img": np01_to_b64_png(rep_mean),
+            "metrics_html": fmt_m(rep_mean, f"{dt_rep:.0f} ms (K=5) · Fine-Tuné"),
+            "highlight": True,
+        })
 
     cards.append({
         "title": "Incertitude (K=5)",
@@ -530,7 +582,7 @@ def api_restore():
     eurosat = {
         "gt": eurosat_top3(STATE["classifiers"], clear_01, device),
         "cloudy": eurosat_top3(STATE["classifiers"], cloudy_01, device),
-        "repaint": eurosat_top3(STATE["classifiers"], rep_mean, device),
+        "repaint": eurosat_top3(STATE["classifiers"], best_out, device),
     }
 
     return jsonify({

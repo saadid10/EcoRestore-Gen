@@ -52,7 +52,9 @@ Afin de comparer rigoureusement les grandes familles de l'*IA Générative Visue
 | *Diffusion ($v$-pred)* | **DDPM Variante C (`4,70 M`)** | `26,20` | `0,0211` | **`0,1922`** | `0,116` | `44,00 %` | **Oui ($K=5$)** |
 | *Diffusion Harmonisée* | **DDPM Var. C + Halo-Aware RePaint** | `26,75` | `0,0174` | `0,2063` | `0,069` | `48,22 %` | **Oui ($K=5$)** |
 | *Fine-Tuning Phase 2* | **Var. D Fine-Tunée (`LPIPS+Sobel`)** | `26,82` | `0,0188` | **`0,1698`** | `0,088` | `48,56 %` | **Oui ($K=5$)** |
-| *Meilleur Système ★* | **Var. D Fine-Tunée + Halo-RePaint ★** | **`27,38`** | **`0,0165`** (`-40 %` vs GAN) | `0,1955` | **`0,051`** (`4,4×` < UNet) | **`52,44 %`** (`± 0,16 %`) | **Oui ($K=5$)** |
+| *Meilleur Diffusion ★* | **Var. D Fine-Tunée + Halo-RePaint** | `27,38` | `0,0165` | `0,1955` | **`0,051`** | `52,44 %` | **Oui ($K=5$)** |
+| *Transfer Learning* | **ResNet-18 ImageNet U-Net (`15,6 M`)** | **`28,94`** | **`0,0134`** | **`0,1174`** | `0,057` | **`57,00 %`** | Non |
+| *Hybride Two-Stage ★* | **Hybrid TL + Var. D Halo-RePaint ★** | `28,74` | `0,0137` | `0,1503` | `0,052` | `52,78 %` | **Oui ($K=5$) · `NGRDI R²=0,85`** |
 
 * **Compromis Perception–Distorsion (Blau & Michaeli, CVPR 2018) :** `UNet-L1` maximise le PSNR pixel en moyennant les textures (flou sévère : mauvais `LPIPS = 0,2808`, mauvais `FID-512 = 0,225`, faible accord sémantique `34,44 %`). `Pix2Pix cGAN` améliore la netteté (`FID-512 = 0,151`, EuroSAT `42,89 %`) mais dégrade la fidélité radiométrique hors nuages (`MAE_out = 0,0277`). **DDPM + Halo-Aware RePaint** domine sur la qualité distributionnelle (**`FID-512 = 0,069`**), la préservation hors nuages (**`MAE_out = 0,0174`**) et la reconnaissance sémantique aval (**`48,22 %`**), tout en fournissant une carte d'incertitude calibrée.
 * **Extension Multi-Échelle `256×256` (`2,56 km × 2,56 km`) :** Restauration sans couture de scènes Sentinel-2 larges par fenêtres glissantes `64×64` pondérées par fenêtre de Hann 2D (`scripts/large_scene_stitching.py`, `MAE_out = 0,0055`, `fig10_repaint_and_256x256_scene.png`).

@@ -1,0 +1,37 @@
+{
+  "model": "PretrainedResNet34UNet",
+  "params_millions": 15.63,
+  "val": [
+    {
+      "step": 500,
+      "val_total": 0.31546,
+      "val_lpips": 0.17537
+    },
+    {
+      "step": 1000,
+      "val_total": 0.29515,
+      "val_lpips": 0.15624
+    },
+    {
+      "step": 1500,
+      "val_total": 0.26216,
+      "val_lpips": 0.1432
+    },
+    {
+      "step": 2000,
+      "val_total": 0.24774,
+      "val_lpips": 0.14002
+    },
+    {
+      "step": 2500,
+      "val_total": 0.24001,
+      "val_lpips": 0.1347
+    },
+    {
+      "step": 3000,
+      "val_total": 0.2407,
+      "val_lpips": 0.13579
+    }
+  ],
+  "total_minutes": 7.45
+}
