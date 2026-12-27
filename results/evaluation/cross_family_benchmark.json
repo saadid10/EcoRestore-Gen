@@ -631,5 +631,228 @@
       "exg_mae": 0.0324,
       "ngrdi_r2": 0.8507
     }
+  },
+  "realistic_phase3": {
+    "ddpm_D_finetuned": {
+      "count": 300,
+      "psnr_cloud_mean": 21.3732,
+      "psnr_cloud_std": 4.0369,
+      "psnr_cloud_ci95": [
+        20.8981,
+        21.8132
+      ],
+      "ssim_cloud_mean": 0.6392,
+      "ssim_cloud_std": 0.1088,
+      "ssim_cloud_ci95": [
+        0.6269,
+        0.6513
+      ],
+      "psnr_full_mean": 21.3851,
+      "psnr_full_std": 4.2722,
+      "psnr_full_ci95": [
+        20.879,
+        21.8766
+      ],
+      "ssim_full_mean": 0.6587,
+      "ssim_full_std": 0.0976,
+      "ssim_full_ci95": [
+        0.6481,
+        0.6699
+      ],
+      "mae_outside_mean": 0.08,
+      "mae_outside_std": 0.0457,
+      "mae_outside_ci95": [
+        0.0748,
+        0.0853
+      ],
+      "lpips_mean": 0.3218,
+      "lpips_std": 0.1285,
+      "lpips_ci95": [
+        0.3082,
+        0.336
+      ],
+      "uncertainty_mean": null,
+      "uncertainty_std": null,
+      "uncertainty_ci95": null,
+      "diversity_mean": null,
+      "diversity_std": null,
+      "diversity_ci95": null,
+      "eurosat_agreement_mean": 31.89,
+      "eurosat_agreement_seed_std": 3.4,
+      "eurosat_agreement_per_seed": [
+        27.67,
+        36.0,
+        32.0
+      ],
+      "eurosat_agreement_ci95": [
+        27.33,
+        36.33
+      ],
+      "fid_resnet512": 0.216
+    },
+    "resnet18_tl": {
+      "count": 300,
+      "psnr_cloud_mean": 24.2485,
+      "psnr_cloud_std": 5.6954,
+      "psnr_cloud_ci95": [
+        23.5455,
+        24.9129
+      ],
+      "ssim_cloud_mean": 0.7528,
+      "ssim_cloud_std": 0.1092,
+      "ssim_cloud_ci95": [
+        0.7398,
+        0.7652
+      ],
+      "psnr_full_mean": 24.0554,
+      "psnr_full_std": 5.4837,
+      "psnr_full_ci95": [
+        23.3836,
+        24.68
+      ],
+      "ssim_full_mean": 0.7572,
+      "ssim_full_std": 0.0949,
+      "ssim_full_ci95": [
+        0.7462,
+        0.7678
+      ],
+      "mae_outside_mean": 0.0627,
+      "mae_outside_std": 0.0453,
+      "mae_outside_ci95": [
+        0.0577,
+        0.068
+      ],
+      "lpips_mean": 0.258,
+      "lpips_std": 0.1322,
+      "lpips_ci95": [
+        0.2438,
+        0.2734
+      ],
+      "uncertainty_mean": null,
+      "uncertainty_std": null,
+      "uncertainty_ci95": null,
+      "diversity_mean": null,
+      "diversity_std": null,
+      "diversity_ci95": null,
+      "eurosat_agreement_mean": 34.33,
+      "eurosat_agreement_seed_std": 0.47,
+      "eurosat_agreement_per_seed": [
+        35.0,
+        34.0,
+        34.0
+      ],
+      "eurosat_agreement_ci95": [
+        30.0,
+        38.56
+      ],
+      "fid_resnet512": 0.084
+    },
+    "hybrid_tl_ddpm": {
+      "count": 300,
+      "psnr_cloud_mean": 23.1738,
+      "psnr_cloud_std": 4.6707,
+      "psnr_cloud_ci95": [
+        22.6367,
+        23.7149
+      ],
+      "ssim_cloud_mean": 0.73,
+      "ssim_cloud_std": 0.1016,
+      "ssim_cloud_ci95": [
+        0.7185,
+        0.7416
+      ],
+      "psnr_full_mean": 23.0533,
+      "psnr_full_std": 4.7889,
+      "psnr_full_ci95": [
+        22.4894,
+        23.6061
+      ],
+      "ssim_full_mean": 0.734,
+      "ssim_full_std": 0.0909,
+      "ssim_full_ci95": [
+        0.7239,
+        0.7448
+      ],
+      "mae_outside_mean": 0.0681,
+      "mae_outside_std": 0.0434,
+      "mae_outside_ci95": [
+        0.063,
+        0.0731
+      ],
+      "lpips_mean": 0.2763,
+      "lpips_std": 0.1331,
+      "lpips_ci95": [
+        0.2615,
+        0.2912
+      ],
+      "uncertainty_mean": null,
+      "uncertainty_std": null,
+      "uncertainty_ci95": null,
+      "diversity_mean": null,
+      "diversity_std": null,
+      "diversity_ci95": null,
+      "eurosat_agreement_mean": 32.67,
+      "eurosat_agreement_seed_std": 1.96,
+      "eurosat_agreement_per_seed": [
+        30.67,
+        35.33,
+        32.0
+      ],
+      "eurosat_agreement_ci95": [
+        28.0,
+        36.78
+      ],
+      "fid_resnet512": 0.1285
+    }
+  },
+  "eurosat_per_class_controlled": {
+    "AnnualCrop": {
+      "count": 74,
+      "cloudy": 22.5,
+      "telea": 36.9,
+      "resnet18_tl": 60.8
+    },
+    "Forest": {
+      "count": 50,
+      "cloudy": 4.0,
+      "telea": 4.7,
+      "resnet18_tl": 27.3
+    },
+    "HerbaceousVegetation": {
+      "count": 66,
+      "cloudy": 26.3,
+      "telea": 21.2,
+      "resnet18_tl": 74.2
+    },
+    "Highway": {
+      "count": 4,
+      "cloudy": 41.7,
+      "telea": 25.0,
+      "resnet18_tl": 25.0
+    },
+    "Pasture": {
+      "count": 57,
+      "cloudy": 18.1,
+      "telea": 25.1,
+      "resnet18_tl": 67.3
+    },
+    "PermanentCrop": {
+      "count": 3,
+      "cloudy": 33.3,
+      "telea": 33.3,
+      "resnet18_tl": 33.3
+    },
+    "River": {
+      "count": 6,
+      "cloudy": 27.8,
+      "telea": 33.3,
+      "resnet18_tl": 33.3
+    },
+    "SeaLake": {
+      "count": 39,
+      "cloudy": 40.2,
+      "telea": 64.1,
+      "resnet18_tl": 52.1
+    }
   }
 }
