@@ -1,0 +1,45 @@
+{
+  "variant": "D_finetuned",
+  "init_from": "variant_C_best.pth",
+  "losses": "v_mse + 2.0*L_pres + alpha_bar*(0.25*LPIPS + 0.45*Sobel + 0.45*L1_in)",
+  "lr": 8e-05,
+  "total_steps": 3000,
+  "val": [
+    {
+      "step": 0,
+      "val_total": 0.14931,
+      "val_lpips": 0.1574
+    },
+    {
+      "step": 500,
+      "val_total": 0.14329,
+      "val_lpips": 0.13289
+    },
+    {
+      "step": 1000,
+      "val_total": 0.13934,
+      "val_lpips": 0.12522
+    },
+    {
+      "step": 1500,
+      "val_total": 0.13637,
+      "val_lpips": 0.1212
+    },
+    {
+      "step": 2000,
+      "val_total": 0.13402,
+      "val_lpips": 0.1189
+    },
+    {
+      "step": 2500,
+      "val_total": 0.13261,
+      "val_lpips": 0.11679
+    },
+    {
+      "step": 3000,
+      "val_total": 0.13188,
+      "val_lpips": 0.11595
+    }
+  ],
+  "total_minutes": 7.5
+}

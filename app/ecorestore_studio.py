@@ -96,8 +96,11 @@ def init_models():
     STATE["device"] = device
     STATE["gpu_name"] = torch.cuda.get_device_name(0) if device.type == "cuda" else "CPU"
 
-    _, diffusion, _ = load_ddpm_variant(cfg, "C", REPO / "checkpoints" / "variant_C_best.pth", device)
+    ft_ckpt = REPO / "checkpoints" / "variant_D_finetuned_best.pth"
+    ddpm_ckpt = ft_ckpt if ft_ckpt.exists() else (REPO / "checkpoints" / "variant_C_best.pth")
+    _, diffusion, _ = load_ddpm_variant(cfg, "C", ddpm_ckpt, device)
     STATE["diffusion"] = diffusion
+    STATE["ddpm_label"] = "Var. D Fine-Tunée + Halo-RePaint ★" if ft_ckpt.exists() else "Halo-RePaint ★"
 
     unet_path = REPO / "checkpoints" / "unet_l1_best.pth"
     if unet_path.exists():
@@ -504,9 +507,9 @@ def api_restore():
     rep_unc = rep_draws.var(axis=0).mean(axis=0)
 
     cards.append({
-        "title": "Halo-RePaint ★",
+        "title": STATE.get("ddpm_label", "Halo-RePaint ★"),
         "img": np01_to_b64_png(rep_mean),
-        "metrics_html": fmt_m(rep_mean, f"{dt_rep:.0f} ms (K=5) · Harmonisé"),
+        "metrics_html": fmt_m(rep_mean, f"{dt_rep:.0f} ms (K=5) · Fine-Tuné"),
         "highlight": True,
     })
 
